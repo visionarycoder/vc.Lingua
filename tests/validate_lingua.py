@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Structural validator for the Lingua v1 specification package.
+
+Run from the repository root:
+
+    uv run --with pyyaml python tests/validate_lingua.py
+
+Exits 0 when every check passes; exits 1 and lists failures otherwise.
+"""
+import glob
+import os
+import re
+import sys
+from collections import Counter
+
+import yaml
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(ROOT)
+
+MANIFEST_HEADER = "vc.Lingua repository manifest (Lingua v1 specification package)"
+RESERVED_WIRE = {"true", "false", "yes", "no", "on", "off"}
+GRAMMAR_PROVIDED = {"SUBJECT", "ACTION", "STATE", "RELATION",
+                    "CONSTRAINT-TOKEN", "TASK-TOKEN", "TOKEN", "STRING-CHAR"}
+
+errors = []
+checks = 0
+
+
+def check(cond, msg):
+    global checks
+    checks += 1
+    if not cond:
+        errors.append(msg)
+
+
+def load(path):
+    with open(path, encoding="utf-8") as fh:
+        return yaml.safe_load(fh)
+
+
+# 1. Language manifest
+man = load("language/versions/v1.yaml")
+check(man.get("id") == "Lingua.v1", "manifest id is not Lingua.v1")
+check(man.get("lexicons") == ["Lex.Human.v1", "Lex.Wire.v1"],
+      f"manifest lexicon list is {man.get('lexicons')}")
+check(man.get("defaultLexicon") == "Lex.Wire.v1",
+      f"default lexicon is {man.get('defaultLexicon')}")
+for path, key in [("grammar/versions/v1.ebnf", "grammar"),
+                  ("ontology/software/versions/v1.yaml", "ontology"),
+                  ("errors/versions/v1.yaml", "errors")]:
+    check(os.path.isfile(path), f"{key} component file missing: {path}")
+
+# 2. Lexicon directory set
+lex_dirs = sorted(os.listdir("lexicons"))
+check(lex_dirs == ["human", "wire"], f"lexicons directory contains {lex_dirs}")
+
+# 3. Ontology concepts
+concept_files = sorted(glob.glob("ontology/software/concepts/*.yaml"))
+check(bool(concept_files), "no concept files found")
+ids, names = [], []
+for path in concept_files:
+    data = load(path)
+    for concept in data["concepts"]:
+        ids.append(concept["id"])
+        names.append(concept["name"])
+        check("compact" not in concept, f"lexicon residue in concept {concept['id']}")
+        check(set(concept) <= {"id", "name", "description", "direction"},
+              f"unexpected keys in concept {concept['id']}")
+check(len(set(ids)) == len(ids), "duplicate concept identifiers")
+dup_names = [n for n, c in Counter(names).items() if c > 1]
+check(not dup_names, f"duplicate concept names: {dup_names}")
+concept_set = set(ids)
+
+# 4. Lexicons
+def check_lexicon(dirname, lex_id, profile, token_ok):
+    lex = load(f"lexicons/{dirname}/v1.yaml")
+    check(lex.get("id") == lex_id, f"{dirname}: id is {lex.get('id')}")
+    check(lex.get("profile") == profile, f"{dirname}: profile is {lex.get('profile')}")
+    check(lex.get("language") == "Lingua.v1", f"{dirname}: language mismatch")
+    check(lex.get("ontology") == "Ont.Software.v1", f"{dirname}: ontology mismatch")
+    mappings = lex.get("mappings", [])
+    tokens = [m["token"] for m in mappings]
+    check(all(isinstance(t, str) for t in tokens),
+          f"{dirname}: a token is not a string (YAML coercion)")
+    mapped = [m["concept"] for m in mappings]
+    check(len(mapped) == len(concept_set),
+          f"{dirname}: {len(mapped)} mappings for {len(concept_set)} concepts")
+    check(set(mapped) == concept_set, f"{dirname}: mapping and ontology concept sets differ")
+    dups = [t for t, c in Counter(tokens).items() if c > 1]
+    check(not dups, f"{dirname}: duplicate tokens {dups}")
+    for t in tokens:
+        check(token_ok(str(t)), f"{dirname}: token shape violation {t!r}")
+    return lex
+
+
+check_lexicon("human", "Lex.Human.v1", "human",
+              lambda t: bool(re.fullmatch(r"[A-Z][A-Za-z]+", t)))
+wire = check_lexicon("wire", "Lex.Wire.v1", "wire",
+                     lambda t: bool(re.fullmatch(r"[a-z][a-z0-9]{1,3}", t)))
+for m in wire["mappings"]:
+    t = str(m["token"])
+    check(t not in RESERVED_WIRE, f"wire: reserved YAML boolean word {t!r}")
+    check(not re.fullmatch(r"v\d[a-z0-9]*", t),
+          f"wire: token {t!r} collides with the VERSION-REF shape")
+
+# 5. Grammar terminals
+ebnf = open("grammar/versions/v1.ebnf", encoding="utf-8").read()
+ebnf_code = re.sub(r"\(\*.*?\*\)", " ", ebnf, flags=re.S)
+defined = set(re.findall(r"^([A-Z][A-Z0-9-]*)\s*=", ebnf, flags=re.M))
+refs = set()
+for line in ebnf_code.splitlines():
+    refs.update(re.findall(r"\b[A-Z][A-Z0-9-]*\b", re.sub(r'"[^"]*"', " ", line)))
+undefined = sorted(refs - defined - GRAMMAR_PROVIDED)
+check(not undefined, f"undefined grammar terminals: {undefined}")
+comment = " ".join(re.findall(r"\(\*(.*?)\*\)", ebnf, flags=re.S))
+for term in sorted(GRAMMAR_PROVIDED):
+    check(term in comment, f"grammar comment does not document {term}")
+
+# 6. Documentation purity
+banned = ["Lex.Symbolic", "Lex.Compact", "Lex.Ultra",
+          "Symbolic profile", "Compact profile", "Ultra profile",
+          "four lexical profiles", "four profiles"]
+for path in ["README.md", "tests/README.md"] + sorted(glob.glob("docs/*.md")):
+    text = open(path, encoding="utf-8").read()
+    for term in banned:
+        check(term not in text, f"{path}: removed-profile reference {term!r}")
+
+# 7. MANIFEST.txt matches the repository file list
+actual = []
+for dirpath, dirnames, filenames in os.walk("."):
+    dirnames[:] = [d for d in dirnames if d != ".git"]
+    for name in filenames:
+        rel = os.path.relpath(os.path.join(dirpath, name), ".").replace(os.sep, "/")
+        actual.append(rel)
+expected = [MANIFEST_HEADER] + sorted(actual, key=str.lower)
+manifest = [l for l in open("MANIFEST.txt", encoding="utf-8").read().splitlines() if l.strip()]
+check(manifest == expected, "MANIFEST.txt does not match the repository file list")
+
+print(f"{checks} checks run against the Lingua v1 specification package")
+if errors:
+    for e in errors:
+        print(f"FAIL: {e}")
+    sys.exit(1)
+print("All Lingua v1 specification checks passed")

@@ -1,0 +1,28 @@
+id: Ont.Software.Workflow.v1
+taskLifecycle:
+  Pending: [Ready, Canceled]
+  Ready: [Active, Canceled]
+  Active: [Complete, Blocked, Error, Canceled]
+  Blocked: [Ready, Canceled]
+  Complete: []
+  Error: []
+  Canceled: []
+attemptLifecycle:
+  Pending: [Active, Canceled]
+  Active: [Complete, Blocked, Error, Canceled]
+  Blocked: [Active, Canceled]
+  Complete: []
+  Error: []
+  Canceled: []
+invariants:
+  - Task dependencies form a directed acyclic graph.
+  - A Task has one durable identity.
+  - A Task has at most one active Attempt.
+  - An Attempt belongs to exactly one Task.
+  - A terminal Attempt does not change state.
+  - Assignment does not transfer ownership.
+  - Retry creates a new Attempt.
+  - Blocked is recoverable.
+  - Error terminates the current Attempt.
+  - Artifact mutation should produce a ChangeSet.
+  - Lingua records workflow facts. Lingua does not grant authorization.

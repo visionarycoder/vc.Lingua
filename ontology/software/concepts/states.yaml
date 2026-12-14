@@ -1,0 +1,16 @@
+domain: state
+concepts:
+  - { id: state.draft, name: Drafted }
+  - { id: state.pending, name: Pending }
+  - { id: state.ready, name: Ready }
+  - { id: state.active, name: Active }
+  - { id: state.complete, name: Complete }
+  - { id: state.final, name: Final }
+  - { id: state.warning, name: Warning }
+  - { id: state.error, name: Error }
+  - { id: state.blocked, name: Blocked }
+  - { id: state.canceled, name: Canceled }
+  - { id: state.deprecated, name: Deprecated }
+  - { id: state.delta, name: Delta }
+  - { id: state.approved, name: Approved }
+  - { id: state.rejected, name: Rejected }

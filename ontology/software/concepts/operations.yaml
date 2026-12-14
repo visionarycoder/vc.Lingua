@@ -1,0 +1,12 @@
+domain: operations
+concepts:
+  - { id: operations.service-instance, name: ServiceInstance, description: "A ServiceInstance is a running instance of a Service." }
+  - { id: operations.health-check, name: HealthCheck, description: "A HealthCheck measures whether a running service can perform required work." }
+  - { id: operations.metric, name: Metric, description: "A Metric is a measured numeric value." }
+  - { id: operations.log, name: Log, description: "A Log records events or diagnostic information." }
+  - { id: operations.trace, name: Trace, description: "A Trace records the path of work through software components." }
+  - { id: operations.alert, name: Alert, description: "An Alert reports a condition that requires attention." }
+  - { id: operations.incident, name: Incident, description: "An Incident records a service-impacting condition." }
+  - { id: operations.runbook, name: Runbook, description: "A Runbook defines operational procedures." }
+  - { id: operations.service-level-objective, name: ServiceLevelObjective, description: "A ServiceLevelObjective defines a target level of service." }
+  - { id: operations.service-level-indicator, name: ServiceLevelIndicator, description: "A ServiceLevelIndicator measures a level of service." }

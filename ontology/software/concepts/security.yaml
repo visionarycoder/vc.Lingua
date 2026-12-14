@@ -1,0 +1,16 @@
+domain: security
+concepts:
+  - { id: security.identity, name: Identity, description: "An Identity represents a known subject." }
+  - { id: security.principal, name: Principal, description: "A Principal is an Identity that can request access." }
+  - { id: security.credential, name: Credential, description: "A Credential provides evidence for an Identity." }
+  - { id: security.claim, name: Claim, description: "A Claim states information about an Identity." }
+  - { id: security.role, name: SecurityRole, description: "A SecurityRole groups permissions or responsibilities for access control." }
+  - { id: security.permission, name: Permission, description: "A Permission allows a defined action on a defined resource." }
+  - { id: security.secret, name: Secret, description: "A Secret is sensitive information that must be protected." }
+  - { id: security.certificate, name: Certificate, description: "A Certificate binds identity information to cryptographic material." }
+  - { id: security.authentication, name: Authentication, description: "Authentication verifies a claimed Identity." }
+  - { id: security.authorization, name: Authorization, description: "Authorization determines whether a Principal can perform an action." }
+  - { id: security.security-control, name: SecurityControl, description: "A SecurityControl reduces or manages security risk." }
+  - { id: security.threat, name: Threat, description: "A Threat can cause security harm." }
+  - { id: security.vulnerability, name: Vulnerability, description: "A Vulnerability is a weakness that a Threat can exploit." }
+  - { id: security.security-finding, name: SecurityFinding, description: "A SecurityFinding records a security assessment result." }

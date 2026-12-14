@@ -1,0 +1,27 @@
+id: Ont.Software.Containment.v1
+rules:
+  Repository: [Solution, Project, Document, ChangeSet]
+  Solution: [System, Application, Project, TestProject]
+  System: [Application, Subsystem, Service, Component]
+  Application: [Service, Module, Component, Api, Configuration]
+  Project: [Namespace, SourceFile, Class, InterfaceType, Function, Enum, Struct]
+  Namespace: [Namespace, Class, InterfaceType, Function, Enum, Struct]
+  Class: [Method, Property, Field]
+  InterfaceType: [Method, Property]
+  Method: [Parameter, Variable]
+  Api: [Endpoint, Operation, Schema]
+  Topic: [Schema]
+  Database: [Table, View]
+  DataModel: [Entity]
+  Entity: [FieldDefinition]
+  TestProject: [TestSuite, TestCase]
+  TestSuite: [TestCase]
+  Pipeline: [PipelineStage]
+  Workflow: [Task]
+  Task: [Attempt]
+invariants:
+  - An Artifact has at most one canonical container.
+  - Containment must not contain a cycle.
+  - An Artifact must not contain itself.
+  - Containment determines the canonical ArtifactAddress.
+  - Relations other than Contains do not change the ArtifactAddress.

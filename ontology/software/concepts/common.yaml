@@ -1,0 +1,28 @@
+domain: common
+concepts:
+  - { id: common.document, name: Document, description: "A Document is a human-readable documentation artifact." }
+  - { id: common.doc-page, name: DocPage, description: "A DocPage is one documentation page." }
+  - { id: common.comment, name: Comment, description: "A Comment is an annotation for another artifact." }
+  - { id: common.diagram, name: Diagram, description: "A Diagram is a visual representation of structure or relationships." }
+  - { id: common.architecture-document, name: ArchitectureDocument, description: "An ArchitectureDocument describes architecture." }
+  - { id: common.decision-record, name: DecisionRecord, description: "A DecisionRecord documents a Decision and its context." }
+  - { id: common.reference, name: Reference, description: "A Reference identifies supporting information." }
+  - { id: common.guide, name: Guide, description: "A Guide explains how to perform defined work." }
+  - { id: common.repository, name: Repository, description: "A Repository is a source-controlled collection of related artifacts." }
+  - { id: common.branch, name: Branch, description: "A Branch is a named source-control development line." }
+  - { id: common.commit, name: Commit, description: "A Commit is a recorded source-control revision." }
+  - { id: common.change-set, name: ChangeSet, description: "A ChangeSet groups related artifact changes." }
+  - { id: common.diff, name: Diff, description: "A Diff represents differences between artifact states." }
+  - { id: common.version, name: Version, description: "A Version identifies a revision of an artifact." }
+  - { id: common.tag, name: Tag, description: "A Tag gives a name to a source-control revision." }
+  - { id: common.pull-request, name: PullRequest, description: "A PullRequest proposes a reviewable integration of changes into another development line." }
+  - { id: governance.standard, name: Standard, description: "A Standard defines an agreed requirement or practice." }
+  - { id: governance.policy, name: Policy, description: "A Policy defines rules that govern work or software." }
+  - { id: governance.rule, name: Rule, description: "A Rule defines one required condition." }
+  - { id: governance.control, name: Control, description: "A Control enforces or provides evidence for a governed condition." }
+  - { id: governance.exception, name: Exception, description: "An Exception records an approved departure from a rule." }
+  - { id: governance.approval, name: Approval, description: "An Approval records an approval decision." }
+  - { id: governance.evidence, name: Evidence, description: "Evidence supports verification, review, or compliance." }
+  - { id: governance.compliance-requirement, name: ComplianceRequirement, description: "A ComplianceRequirement states a required compliance condition." }
+  - { id: governance.review, name: Review, description: "A Review evaluates work or an artifact." }
+  - { id: governance.finding, name: Finding, description: "A Finding records a result of an assessment or Review." }

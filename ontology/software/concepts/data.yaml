@@ -1,0 +1,15 @@
+domain: data
+concepts:
+  - { id: data.data-store, name: DataStore, description: "A DataStore provides persistent data storage." }
+  - { id: data.database, name: Database, description: "A Database is a managed collection of persistent data." }
+  - { id: data.table, name: Table, description: "A Table is a tabular data structure." }
+  - { id: data.view, name: View, description: "A View is a derived queryable data structure." }
+  - { id: data.entity, name: Entity, description: "An Entity represents a business or data concept." }
+  - { id: data.record, name: Record, description: "A Record is one data instance." }
+  - { id: data.field-definition, name: FieldDefinition, description: "A FieldDefinition defines one data field." }
+  - { id: data.data-model, name: DataModel, description: "A DataModel defines data structure and relationships." }
+  - { id: data.data-contract, name: DataContract, description: "A DataContract defines data exchanged across a boundary." }
+  - { id: data.dataset, name: Dataset, description: "A Dataset is an identified collection of data." }
+  - { id: data.migration, name: Migration, description: "A Migration changes data or data structure in a controlled way." }
+  - { id: data.query-definition, name: QueryDefinition, description: "A QueryDefinition defines data retrieval." }
+  - { id: data.transaction, name: Transaction, description: "A Transaction is an atomic business or data operation." }

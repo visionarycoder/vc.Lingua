@@ -1,0 +1,17 @@
+id: Ont.Software.v1
+status: draft
+scope: Enterprise application software development
+rules:
+  - Concept identifiers are permanent after publication.
+  - Published concepts do not change semantic meaning.
+  - Deprecated concepts remain resolvable.
+  - New concepts require a later ontology version or an extension ontology.
+  - Vendor-specific technologies do not belong in the core ontology unless they represent a general enterprise software concept.
+extensions:
+  examples:
+    - Ont.CSharp.v1
+    - Ont.DotNet.v1
+    - Ont.Azure.v1
+    - Ont.Sql.v1
+    - Ont.Git.v1
+    - Ont.Vbd.v1

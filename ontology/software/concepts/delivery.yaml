@@ -1,0 +1,12 @@
+domain: delivery
+concepts:
+  - { id: delivery.pipeline, name: Pipeline, description: "A Pipeline coordinates automated delivery work." }
+  - { id: delivery.pipeline-stage, name: PipelineStage, description: "A PipelineStage is one stage of a Pipeline." }
+  - { id: delivery.build, name: DeliveryBuild, description: "A DeliveryBuild is the result or execution of software build work." }
+  - { id: delivery.build-artifact, name: BuildArtifact, description: "A BuildArtifact is an output of a DeliveryBuild." }
+  - { id: delivery.package-artifact, name: PackageArtifact, description: "A PackageArtifact is a packaged delivery artifact." }
+  - { id: delivery.release, name: DeliveryRelease, description: "A DeliveryRelease is an identified set of software prepared for delivery." }
+  - { id: delivery.deployment, name: Deployment, description: "A Deployment places software into an Environment." }
+  - { id: delivery.environment, name: Environment, description: "An Environment is a defined software execution context." }
+  - { id: delivery.configuration-set, name: ConfigurationSet, description: "A ConfigurationSet groups configuration for a defined context." }
+  - { id: delivery.deployment-manifest, name: DeploymentManifest, description: "A DeploymentManifest defines software that a Deployment must place in an Environment." }

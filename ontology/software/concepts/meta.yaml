@@ -1,0 +1,9 @@
+domain: meta
+concepts:
+  - { id: meta.agent, name: Agent, description: "An Agent sends and receives Lingua messages." }
+  - { id: meta.capability, name: Capability, description: "A Capability identifies work that an Agent can perform." }
+  - { id: meta.role, name: Role, description: "A Role is a dynamic responsibility assigned to an Agent." }
+  - { id: meta.message, name: LinguaMessage, description: "A LinguaMessage is one Lingua communication unit." }
+  - { id: meta.resource, name: Resource, description: "A Resource is available to software-development work." }
+  - { id: meta.inbox, name: Inbox, description: "An Inbox contains Messages received by an Agent." }
+  - { id: meta.outbox, name: Outbox, description: "An Outbox contains Messages emitted by an Agent." }

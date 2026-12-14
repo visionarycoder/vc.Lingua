@@ -1,0 +1,34 @@
+domain: relation
+concepts:
+  - { id: relation.contains, name: Contains, direction: directed }
+  - { id: relation.located-in, name: LocatedIn, direction: directed }
+  - { id: relation.depends-on, name: DependsOn, direction: directed }
+  - { id: relation.implements, name: Implements, direction: directed }
+  - { id: relation.satisfies, name: Satisfies, direction: directed }
+  - { id: relation.verifies, name: Verifies, direction: directed }
+  - { id: relation.tests, name: Tests, direction: directed }
+  - { id: relation.documents, name: Documents, direction: directed }
+  - { id: relation.produces, name: Produces, direction: directed }
+  - { id: relation.consumes, name: Consumes, direction: directed }
+  - { id: relation.references, name: References, direction: directed }
+  - { id: relation.derived-from, name: DerivedFrom, direction: directed }
+  - { id: relation.replaces, name: Replaces, direction: directed }
+  - { id: relation.conflicts-with, name: ConflictsWith, direction: symmetric }
+  - { id: relation.assigned-to, name: AssignedTo, direction: directed }
+  - { id: relation.changes, name: Changes, direction: directed }
+  - { id: relation.addresses, name: Addresses, direction: directed }
+  - { id: relation.owns, name: Owns, direction: directed }
+  - { id: relation.executes, name: Executes, direction: directed }
+  - { id: relation.blocked-by, name: BlockedBy, direction: directed }
+  - { id: relation.exposes, name: Exposes, direction: directed }
+  - { id: relation.calls, name: Calls, direction: directed }
+  - { id: relation.publishes-to, name: PublishesTo, direction: directed }
+  - { id: relation.subscribes-to, name: SubscribesTo, direction: directed }
+  - { id: relation.reads, name: Reads, direction: directed }
+  - { id: relation.writes, name: Writes, direction: directed }
+  - { id: relation.uses, name: Uses, direction: directed }
+  - { id: relation.secured-by, name: SecuredBy, direction: directed }
+  - { id: relation.governed-by, name: GovernedBy, direction: directed }
+  - { id: relation.deployed-to, name: DeployedTo, direction: directed }
+  - { id: relation.observes, name: Observes, direction: directed }
+  - { id: relation.triggers, name: Triggers, direction: directed }

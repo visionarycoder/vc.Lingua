@@ -1,0 +1,23 @@
+domain: code
+concepts:
+  - { id: code.project, name: Project, description: "A Project is an independently managed software project." }
+  - { id: code.package, name: Package, description: "A Package is a distributable collection of software artifacts." }
+  - { id: code.library, name: Library, description: "A Library provides reusable software." }
+  - { id: code.executable, name: Executable, description: "An Executable is a runnable software artifact." }
+  - { id: code.source-file, name: SourceFile, description: "A SourceFile contains program source." }
+  - { id: code.configuration, name: Configuration, description: "Configuration defines values that control software behavior." }
+  - { id: code.feature, name: Feature, description: "A Feature is a defined software capability." }
+  - { id: code.feature-flag, name: FeatureFlag, description: "A FeatureFlag controls whether a Feature is active." }
+  - { id: code.namespace, name: Namespace, description: "A Namespace is a named logical scope for software types." }
+  - { id: code.class, name: Class, description: "A Class is a class type in a programming language." }
+  - { id: code.interface-type, name: InterfaceType, description: "An InterfaceType is a programming-language interface type." }
+  - { id: code.function, name: Function, description: "A Function is an independently invocable software operation." }
+  - { id: code.method, name: Method, description: "A Method is an operation that belongs to a type." }
+  - { id: code.property, name: Property, description: "A Property is a named member that exposes state through accessor semantics." }
+  - { id: code.field, name: Field, description: "A Field is a named storage member." }
+  - { id: code.parameter, name: Parameter, description: "A Parameter is a declared input or output of an operation." }
+  - { id: code.variable, name: Variable, description: "A Variable is a named value in program scope." }
+  - { id: code.enum, name: Enum, description: "An Enum defines a fixed collection of named values." }
+  - { id: code.struct, name: Struct, description: "A Struct is a structured value type." }
+  - { id: code.type-alias, name: TypeAlias, description: "A TypeAlias is an alternate name for another type." }
+  - { id: code.constant, name: Constant, description: "A Constant is a named value that does not change during its defined scope." }

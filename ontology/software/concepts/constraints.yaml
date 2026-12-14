@@ -1,0 +1,24 @@
+domain: constraint
+concepts:
+  - { id: constraint.token-limit, name: TokenLimit }
+  - { id: constraint.style-guide, name: StyleGuide }
+  - { id: constraint.language, name: Language }
+  - { id: constraint.framework, name: Framework }
+  - { id: constraint.pattern, name: PatternConstraint }
+  - { id: constraint.performance, name: PerformanceBudget }
+  - { id: constraint.security, name: SecurityRule }
+  - { id: constraint.dependency, name: DependencyRule }
+  - { id: constraint.architecture, name: ArchitectureRule }
+  - { id: constraint.naming, name: NamingRule }
+  - { id: constraint.compatibility, name: CompatibilityRule }
+  - { id: constraint.version, name: VersionRule }
+  - { id: constraint.scope, name: ScopeRule }
+  - { id: constraint.quality, name: QualityRule }
+  - { id: constraint.availability, name: AvailabilityRule }
+  - { id: constraint.reliability, name: ReliabilityRule }
+  - { id: constraint.resilience, name: ResilienceRule }
+  - { id: constraint.privacy, name: PrivacyRule }
+  - { id: constraint.compliance, name: ComplianceRule }
+  - { id: constraint.data, name: DataRule }
+  - { id: constraint.integration, name: IntegrationRule }
+  - { id: constraint.deployment, name: DeploymentRule }

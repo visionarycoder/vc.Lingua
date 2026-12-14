@@ -1,0 +1,18 @@
+domain: architecture
+concepts:
+  - { id: architecture.architecture, name: Architecture, description: "Architecture defines the structure and governing design of a system." }
+  - { id: architecture.solution, name: Solution, description: "A Solution coordinates applications, services, data, integrations, and supporting artifacts." }
+  - { id: architecture.system, name: System, description: "A System is an independently identifiable software system." }
+  - { id: architecture.application, name: Application, description: "An Application is deployable software that provides business capability." }
+  - { id: architecture.service, name: Service, description: "A Service provides an independently addressable software capability." }
+  - { id: architecture.subsystem, name: Subsystem, description: "A Subsystem is a major part of a System." }
+  - { id: architecture.module, name: Module, description: "A Module groups related implementation." }
+  - { id: architecture.component, name: Component, description: "A Component has an explicit responsibility and boundary." }
+  - { id: architecture.interface, name: Interface, description: "An Interface defines an architectural interaction boundary." }
+  - { id: architecture.contract, name: Contract, description: "A Contract defines obligations across a boundary." }
+  - { id: architecture.pattern, name: Pattern, description: "A Pattern is a named reusable design approach." }
+  - { id: architecture.boundary, name: Boundary, description: "A Boundary separates responsibilities or interactions." }
+  - { id: architecture.layer, name: Layer, description: "A Layer is a logical architectural grouping." }
+  - { id: architecture.dependency, name: Dependency, description: "A Dependency identifies a required internal or external capability." }
+  - { id: architecture.architecture-decision, name: ArchitectureDecision, description: "An ArchitectureDecision records an architecture choice." }
+  - { id: architecture.quality-attribute, name: QualityAttribute, description: "A QualityAttribute identifies a measurable characteristic of a solution." }

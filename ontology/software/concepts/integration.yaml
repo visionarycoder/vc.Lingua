@@ -1,0 +1,18 @@
+domain: integration
+concepts:
+  - { id: integration.api, name: Api, description: "An Api is a programmatic interface that software exposes." }
+  - { id: integration.endpoint, name: Endpoint, description: "An Endpoint is an addressable Api operation." }
+  - { id: integration.operation, name: Operation, description: "An Operation is a callable integration operation." }
+  - { id: integration.message, name: Message, description: "A Message carries information between systems or components." }
+  - { id: integration.event, name: Event, description: "An Event states that something occurred." }
+  - { id: integration.command, name: Command, description: "A Command requests that a receiver perform an action." }
+  - { id: integration.query, name: Query, description: "A Query requests information." }
+  - { id: integration.topic, name: Topic, description: "A Topic is a named publish and subscribe channel." }
+  - { id: integration.queue, name: Queue, description: "A Queue buffers Messages for receivers." }
+  - { id: integration.schema, name: Schema, description: "A Schema defines a formal data or Message structure." }
+  - { id: integration.payload, name: Payload, description: "A Payload is data carried by a Message." }
+  - { id: integration.integration, name: Integration, description: "An Integration connects systems or applications." }
+  - { id: integration.adapter, name: Adapter, description: "An Adapter translates between interfaces or representations." }
+  - { id: integration.gateway, name: Gateway, description: "A Gateway provides a controlled integration entry point." }
+  - { id: integration.connector, name: Connector, description: "A Connector connects software to an external system or service." }
+  - { id: integration.mapping, name: Mapping, description: "A Mapping defines a transformation between representations." }

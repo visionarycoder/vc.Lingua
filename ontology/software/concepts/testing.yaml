@@ -1,0 +1,12 @@
+domain: testing
+concepts:
+  - { id: testing.test-case, name: TestCase, description: "A TestCase tests one defined behavior or condition." }
+  - { id: testing.test-suite, name: TestSuite, description: "A TestSuite groups related TestCases." }
+  - { id: testing.test-project, name: TestProject, description: "A TestProject contains test implementation." }
+  - { id: testing.test-plan, name: TestPlan, description: "A TestPlan defines planned testing." }
+  - { id: testing.test-result, name: TestResult, description: "A TestResult records the result of test execution." }
+  - { id: testing.mock, name: Mock, description: "A Mock is a controlled test substitute that can observe interaction." }
+  - { id: testing.stub, name: Stub, description: "A Stub is a controlled test substitute that supplies predefined behavior." }
+  - { id: testing.fixture, name: Fixture, description: "A Fixture provides data or setup for tests." }
+  - { id: testing.coverage-report, name: CoverageReport, description: "A CoverageReport records test coverage." }
+  - { id: testing.quality-gate, name: QualityGate, description: "A QualityGate defines conditions that must be satisfied before work can continue." }

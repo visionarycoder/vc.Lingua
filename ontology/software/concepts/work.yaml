@@ -1,0 +1,21 @@
+domain: work
+concepts:
+  - { id: work.goal, name: Goal, description: "A Goal is an intended outcome." }
+  - { id: work.requirement, name: Requirement, description: "A Requirement states a capability, behavior, quality, or constraint that the solution must satisfy." }
+  - { id: work.business-requirement, name: BusinessRequirement, description: "A BusinessRequirement states a business need." }
+  - { id: work.functional-requirement, name: FunctionalRequirement, description: "A FunctionalRequirement states behavior that the system must provide." }
+  - { id: work.nonfunctional-requirement, name: NonFunctionalRequirement, description: "A NonFunctionalRequirement states a required quality or operating characteristic." }
+  - { id: work.user-story, name: UserStory, description: "A UserStory states a user need and expected value." }
+  - { id: work.use-case, name: UseCase, description: "A UseCase describes an interaction that produces a defined outcome." }
+  - { id: work.acceptance-criteria, name: AcceptanceCriteria, description: "AcceptanceCriteria state the conditions that must be true for acceptance." }
+  - { id: work.specification, name: Specification, description: "A Specification defines required behavior, structure, interfaces, or constraints." }
+  - { id: work.task, name: Task, description: "A Task is a durable unit of work." }
+  - { id: work.workflow, name: Workflow, description: "A Workflow contains Tasks. The Tasks work toward one Goal." }
+  - { id: work.attempt, name: Attempt, description: "An Attempt is one execution of a Task." }
+  - { id: work.outcome, name: Outcome, description: "An Outcome is an observed result." }
+  - { id: work.issue, name: Issue, description: "An Issue identifies work that requires investigation or action." }
+  - { id: work.defect, name: Defect, description: "A Defect identifies incorrect behavior or implementation." }
+  - { id: work.decision, name: Decision, description: "A Decision records an engineering choice." }
+  - { id: work.risk, name: Risk, description: "A Risk identifies uncertainty that can affect an outcome." }
+  - { id: work.assumption, name: Assumption, description: "An Assumption is a condition accepted as true for current work." }
+  - { id: work.constraint, name: Constraint, description: "A Constraint restricts a solution or Task." }
