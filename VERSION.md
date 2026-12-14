@@ -1,0 +1,30 @@
+---
+title: "VERSION"
+description: "Version and change history of the vc.Lingua specification package."
+document-type: "reference"
+repository: "vc.Lingua"
+language: "Standard Technical English"
+version: "0.1.0"
+updated: "2026-12-14"
+---
+
+# VERSION
+
+0.1.0
+
+This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software ontology, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
+
+## Versioning rules
+
+- The repository version follows `MAJOR.MINOR.PATCH`.
+- **MAJOR** – a change to the language contract that breaks existing consumers, such as changing the meaning of a published semantic identifier or token.
+- **MINOR** – new concepts, a new lexicon, new grammar productions, or new validation tooling capability.
+- **PATCH** – corrections, clarifications, and link or formatting fixes.
+- The language artifacts (`Lingua.v1`, `Gram.v1`, `Ont.Software.v1`, `Lex.Human.v1`, `Lex.Wire.v1`, `Err.v1`) evolve independently of the repository version. See [docs/versioning.md](docs/versioning.md).
+- When the version changes, update this file and the `updated` date of every changed document.
+
+## Change history
+
+| Version | Date | Summary |
+|---------|------|---------|
+| 0.1.0 | 2026-12-14 | Initial versioned release of the Lingua v1 specification package: the Human and Wire profiles, the software ontology, the grammar, both lexicons, and the structural validator. |

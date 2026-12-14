@@ -40,3 +40,4 @@ ontology/software/workflow/v1.yaml
 README.md
 tests/README.md
 tests/validate_lingua.py
+VERSION.md
