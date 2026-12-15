@@ -104,6 +104,15 @@ for m in wire["mappings"]:
     check(not re.fullmatch(r"v\d[a-z0-9]*", t),
           f"wire: token {t!r} collides with the VERSION-REF shape")
 
+# 4b. Component status declarations (docs/versioning.md: component status)
+STATUS_VALUES = {"draft", "frozen"}
+for path in ["language/versions/v1.yaml", "ontology/software/versions/v1.yaml",
+             "errors/versions/v1.yaml", "lexicons/human/v1.yaml",
+             "lexicons/wire/v1.yaml"]:
+    st = load(path).get("status")
+    check(st in STATUS_VALUES,
+          f"{path}: status {st!r} is not one of {sorted(STATUS_VALUES)}")
+
 # 5. Grammar terminals
 ebnf = open("grammar/versions/v1.ebnf", encoding="utf-8").read()
 ebnf_code = re.sub(r"\(\*.*?\*\)", " ", ebnf, flags=re.S)
