@@ -2,6 +2,7 @@ id: Lex.Human.v1
 language: Lingua.v1
 ontology: Ont.Software.v1
 profile: human
+status: draft
 mappings:
 - concept: action.generate
   token: Generate

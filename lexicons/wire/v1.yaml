@@ -2,7 +2,7 @@ id: Lex.Wire.v1
 language: Lingua.v1
 ontology: Ont.Software.v1
 profile: wire
-status: frozen
+status: draft
 rules:
 - Wire changes lexical representation only.
 - Wire uses Gram.v1.

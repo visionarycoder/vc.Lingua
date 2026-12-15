@@ -1,4 +1,5 @@
 id: Err.v1
+status: draft
 groups:
   syntax:
     - { code: E100, name: MalformedMessage, text: "The input is not a valid Lingua message." }
