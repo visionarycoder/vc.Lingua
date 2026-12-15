@@ -4,13 +4,13 @@ description: "Version and change history of the vc.Lingua specification package.
 document-type: "reference"
 repository: "vc.Lingua"
 language: "Standard Technical English"
-version: "0.1.0"
-updated: "2026-12-14"
+version: "0.2.0"
+updated: "2026-12-15"
 ---
 
 # VERSION
 
-0.1.0
+0.2.0
 
 This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software ontology, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
 
@@ -27,4 +27,5 @@ This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.2.0 | 2026-12-15 | MSG-04: corrected every documented Lingua example so it parses under Gram.v1; added the reference parser (tests/gram_reference.py) and validator check 8, which parses every declared example in README.md and docs. New validation tooling capability: MINOR. |
 | 0.1.0 | 2026-12-14 | Initial versioned release of the Lingua v1 specification package: the Human and Wire profiles, the software ontology, the grammar, both lexicons, and the structural validator. |

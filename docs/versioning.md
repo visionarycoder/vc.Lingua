@@ -2,7 +2,7 @@
 
 Lingua components can evolve independently.
 
-Examples:
+Illustration:
 
     Lingua.v1
     Gram.v1

@@ -38,6 +38,7 @@ ontology/software/containment/v1.yaml
 ontology/software/versions/v1.yaml
 ontology/software/workflow/v1.yaml
 README.md
+tests/gram_reference.py
 tests/README.md
 tests/validate_lingua.py
 VERSION.md

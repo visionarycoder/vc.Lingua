@@ -144,13 +144,67 @@ for path in ["README.md", "tests/README.md"] + sorted(glob.glob("docs/*.md")):
 # 7. MANIFEST.txt matches the repository file list
 actual = []
 for dirpath, dirnames, filenames in os.walk("."):
-    dirnames[:] = [d for d in dirnames if d != ".git"]
+    dirnames[:] = [d for d in dirnames if d not in (".git", "__pycache__")]
     for name in filenames:
         rel = os.path.relpath(os.path.join(dirpath, name), ".").replace(os.sep, "/")
         actual.append(rel)
 expected = [MANIFEST_HEADER] + sorted(actual, key=str.lower)
 manifest = [l for l in open("MANIFEST.txt", encoding="utf-8").read().splitlines() if l.strip()]
 check(manifest == expected, "MANIFEST.txt does not match the repository file list")
+
+# 8. Documented examples parse under the reference parser (Gram.v1)
+#
+# Every indented example line in README.md and docs/*.md must declare its
+# profile and kind on a nearby line:
+#
+#   Example (Wire message):            full message, Lex.Wire.v1
+#   Example (Human message):           full message, Lex.Human.v1
+#   Example (Human PATH-REFERENCE):    grammar fragment under Lex.Human.v1
+#   ... or a lead line ending in the same parenthesised form.
+#   Illustration:                      identifier illustration; not Lingua syntax
+#
+# An indented example line without a declaration fails. A declared example
+# is parsed by tests/gram_reference.py; every parse error fails the check.
+sys.path.insert(0, os.path.join(ROOT, "tests"))
+import gram_reference
+
+EXAMPLE_MARKER = re.compile(
+    r"\((wire|human) (message|LOCAL-REFERENCE|PATH-REFERENCE|"
+    r"RELATION-DECLARATION|STATE-DECLARATION|TASK-DEFINITION|DECLARATION|"
+    r"OPERATION-EXPRESSION)\):\s*$", re.IGNORECASE)
+ILLUSTRATION_MARKER = re.compile(r"^Illustration:\s*$")
+profiles = gram_reference.load_profiles()
+for path in ["README.md"] + sorted(glob.glob("docs/*.md")):
+    lines = open(path, encoding="utf-8").read().splitlines()
+    pending = None  # None | ("example", profile, kind) | ("illustration", None, None)
+    for idx, line in enumerate(lines, start=1):
+        m = EXAMPLE_MARKER.search(line)
+        if m and not line.startswith("    "):
+            pending = ("example", m.group(1), m.group(2))
+            continue
+        if ILLUSTRATION_MARKER.match(line) and not line.startswith("    "):
+            pending = ("illustration", None, None)
+            continue
+        if not line.strip():
+            continue  # a blank line does not end a pending declaration
+        if line.startswith("    "):
+            text = line[4:].strip()
+            if pending is None:
+                check(False, f"{path}:{idx}: indented example has no declaration; "
+                             "add 'Example (Wire message):', 'Example (Human message):', "
+                             "or 'Illustration:' before the example")
+            elif pending[0] == "example":
+                checks += 1  # one counted check per declared example line
+                profile = profiles[pending[1].lower()]
+                kind = pending[2]
+                if kind == "message":
+                    _, parse_errors = gram_reference.parse_message(text, profile)
+                else:
+                    _, parse_errors = gram_reference.parse_fragment(text, profile, kind)
+                for e in parse_errors:
+                    check(False, f"{path}:{idx}: {e['code']} {e['message']}")
+            continue
+        pending = None  # any other line ends the declaration reach
 
 print(f"{checks} checks run against the Lingua v1 specification package")
 if errors:

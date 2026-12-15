@@ -22,9 +22,11 @@ The core ontology is technology-neutral. Vendor-specific technologies and method
 
 ## Example traceability
 
-    FReq#validate-order Addr BReq#process-order
-    Spec#order-validation Sat FReq#validate-order
-    Svc#orders Impl Spec#order-validation
-    TCase#invalid-order Tests Svc#orders
+Example (Human RELATION-DECLARATION):
+
+    FunctionalRequirement#validate-order Addresses BusinessRequirement#process-order
+    Specification#order-validation Satisfies FunctionalRequirement#validate-order
+    Service#orders Implements Specification#order-validation
+    TestCase#invalid-order Tests Service#orders
 
 This graph connects a BusinessRequirement to implementation and testing.

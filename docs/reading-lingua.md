@@ -2,7 +2,7 @@
 
 Read a Lingua message from left to right.
 
-Example:
+Example (Wire message):
 
     Lingua.v1 @validator<<scribe#m42:Req va sp#auth -> sco
 
