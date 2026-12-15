@@ -38,3 +38,5 @@ Until a freeze decision exists, every component remains `draft`, including lexic
 ### Permitted-change window (draft)
 
 While `draft`, changes are additive: new concepts, new tokens, new grammar alternatives, and corrections to examples or documentation. Within the draft window, additive changes do not bump the component version. Once a token or identifier has appeared in a governed message, changing its meaning requires a new version, even while the component is draft.
+
+The Gram.v1 disambiguation (work-domain task references, the error-code rejection rule, and the lexical analysis contract) lands in Gram.v1 as an additive change while Lingua.v1 is draft.

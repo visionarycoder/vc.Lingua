@@ -102,6 +102,14 @@ class Profile:
         for tok, concept in self.tok2concept.items():
             domain = concept.split(".")[0]
             self.categories[tok] = domain if domain in SPECIAL_DOMAINS else "subject"
+        # Err.v1 codes (MSG-10: a well-formed code outside the loaded Err
+        # package is a semantic error, rejected with E100).
+        err_doc = yaml.safe_load(open(os.path.join(ROOT, "errors/versions/v1.yaml"),
+                                      encoding="utf-8"))
+        self.err_codes = set()
+        for group in err_doc.get("groups", {}).values():
+            for entry in group:
+                self.err_codes.add(entry["code"])
         # Ontology concepts (step 4: concept resolution).
         self.ontology_ids = set()
         for path in sorted(glob.glob(os.path.join(ROOT, concepts_path))):
@@ -298,11 +306,29 @@ class Parser:
         return self.parse_path_reference()
 
     def parse_task_reference(self):
-        # Gram.v1 (current): TASK-REFERENCE = TASK-TOKEN "#" ID | TASK-PATH,
-        # and TASK-PATH has the same language as PATH-REFERENCE. This known
-        # defect is implemented faithfully here; MSG-10 amends the grammar and
-        # this parser in one change.
-        return self.parse_reference()
+        # Gram.v1 (as amended by MSG-10): TASK-REFERENCE = TASK-PATH, and
+        # every TASK-PATH segment is a TASK-ADDRESS-SEGMENT. A TASK-TOKEN is
+        # a subject token whose ontology concept belongs to the work domain
+        # (work.*). A non-work-domain path is not a task reference.
+        segs = []
+        while True:
+            _, v, p = self.peek()
+            token = self.parse_id("task reference segment")
+            self.profile.require_token(token, p, "subject")
+            concept = self.profile.concept_of(token)
+            if not concept.startswith("work."):
+                raise LinguaError(E301, "The symbol " + repr(token)
+                                  + " is not a work-domain symbol. A task "
+                                  "reference requires symbols from the work "
+                                  "domain (work.*).", p)
+            self.expect("#")
+            ident = self.parse_id("Artifact identifier")
+            segs.append(token + "#" + ident)
+            if self.peek()[0] == "/":
+                self.take("/")
+                continue
+            break
+        return "/".join(segs)
 
     def parse_state(self):
         _, v, p = self.peek()
@@ -427,6 +453,10 @@ class Parser:
                 raise LinguaError(E101, "Expected an error code of the form "
                                   "E###.", cp)
             self.take("WORD")
+            if code_tok not in self.profile.err_codes:
+                raise LinguaError(E100, "The error code " + str(code_tok)
+                                  + " is well formed, but the loaded Err "
+                                  "package does not define it.", cp)
             attrs = self.parse_attributes()
             return {"reference": ref, "code": code_tok, "attributes": attrs}
         if kind == "fix":
@@ -471,6 +501,10 @@ class Parser:
             code = None
             k, v, cp = self.peek()
             if v is not None and re.fullmatch(r"E\d{3}", str(v)):
+                if v not in self.profile.err_codes:
+                    raise LinguaError(E100, "The error code " + str(v)
+                                      + " is well formed, but the loaded Err "
+                                      "package does not define it.", cp)
                 self.take("WORD")
                 code = v
             return {"msgid": msgid, "code": code}

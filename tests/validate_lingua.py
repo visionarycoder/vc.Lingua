@@ -206,6 +206,33 @@ for path in ["README.md"] + sorted(glob.glob("docs/*.md")):
             continue
         pending = None  # any other line ends the declaration reach
 
+# 9. Grammar rule fixtures (MSG-10): the three probe-D cases are permanent
+# positive and negative tests of the amended Gram.v1 rules.
+GRAMMAR_FIXTURES = [
+    ("wire", "Lingua.v1 @pm<<dev-a#m7:Req wta#validate-auth", True,
+     "a work-domain task reference parses"),
+    ("wire", "Lingua.v1 @pm<<dev-a#m7:Req rep#suite/do#readme", False,
+     "a non-work-domain path is not a task reference"),
+    ("wire", "Lingua.v1 @pm<<dev-a#m8:Err sp#auth E999", False,
+     "an undefined error code is rejected"),
+    ("wire", "Lingua.v1 @pm<<dev-a#m8:Err sp#auth E300", True,
+     "a defined error code parses"),
+    ("wire", "Lingua.v1 @pm<<dev-a#m9:Nak #m8 E999", False,
+     "an undefined error code in a rejection is rejected"),
+    ("wire", "Lingua.v1 @pm<<dev-a#m1:Ack #m0", True,
+     "the VERSION literal splits from its NUMBER"),
+    ("wire", "Lingua.vX @pm<<dev-a#m1:Ack #m0", False,
+     "a malformed version literal fails"),
+]
+for profile_name, text, must_parse, description in GRAMMAR_FIXTURES:
+    checks += 1
+    _, fixture_errors = gram_reference.parse_message(text, profiles[profile_name])
+    if must_parse and fixture_errors:
+        check(False, f"grammar fixture failed ({description}): "
+              f"{fixture_errors[0]['code']} {fixture_errors[0]['message']}")
+    if not must_parse and not fixture_errors:
+        check(False, f"grammar fixture parsed but must fail ({description})")
+
 print(f"{checks} checks run against the Lingua v1 specification package")
 if errors:
     for e in errors:
