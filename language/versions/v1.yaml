@@ -1,6 +1,11 @@
 id: Lingua.v1
 status: draft
-maybeFreezeAfterValidation: true
+permittedChanges:
+  - additive concepts
+  - additive tokens
+  - additive grammar alternatives
+  - example and documentation corrections
+freezeCriteria: docs/versioning.md#freeze-gate
 grammar: Gram.v1
 ontology: Ont.Software.v1
 errors: Err.v1

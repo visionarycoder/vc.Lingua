@@ -104,14 +104,20 @@ for m in wire["mappings"]:
     check(not re.fullmatch(r"v\d[a-z0-9]*", t),
           f"wire: token {t!r} collides with the VERSION-REF shape")
 
-# 4b. Component status declarations (docs/versioning.md: component status)
+# 4b. Component status coherence (docs/versioning.md: component status)
 STATUS_VALUES = {"draft", "frozen"}
-for path in ["language/versions/v1.yaml", "ontology/software/versions/v1.yaml",
-             "errors/versions/v1.yaml", "lexicons/human/v1.yaml",
-             "lexicons/wire/v1.yaml"]:
+manifest_status = load("language/versions/v1.yaml").get("status")
+check(manifest_status in STATUS_VALUES,
+      f"language manifest: status {manifest_status!r} is not one of {sorted(STATUS_VALUES)}")
+for path in ["ontology/software/versions/v1.yaml", "errors/versions/v1.yaml"]:
     st = load(path).get("status")
-    check(st in STATUS_VALUES,
-          f"{path}: status {st!r} is not one of {sorted(STATUS_VALUES)}")
+    check(st in STATUS_VALUES, f"{path}: status {st!r} is not one of {sorted(STATUS_VALUES)}")
+# The language manifest and both lexicons must agree; a mixed state fails.
+for path in ["lexicons/human/v1.yaml", "lexicons/wire/v1.yaml"]:
+    st = load(path).get("status")
+    check(st in STATUS_VALUES, f"{path}: status {st!r} is not one of {sorted(STATUS_VALUES)}")
+    check(st == manifest_status,
+          f"{path}: status {st!r} does not agree with the language manifest status {manifest_status!r}")
 
 # 5. Grammar terminals
 ebnf = open("grammar/versions/v1.ebnf", encoding="utf-8").read()
