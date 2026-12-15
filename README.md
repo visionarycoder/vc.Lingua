@@ -2,7 +2,7 @@
 
 Lingua is a deterministic symbolic language for communication between software-development agents. The primary domain is enterprise application development.
 
-Repository version: 0.3.0. See [VERSION.md](VERSION.md) for the versioning rules and change history.
+Repository version: 0.4.0. See [VERSION.md](VERSION.md) for the versioning rules and change history.
 
 This package defines:
 

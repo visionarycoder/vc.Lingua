@@ -1,8 +1,24 @@
 # Lingua Simplified Technical English writing standard
 
-This document defines the writing standard for human-readable Lingua content.
+This document defines the writing standard for all human-readable content
+in the ecosystem: the five framework repositories, every suite document,
+agent instructions, and reports.
 
-Lingua does not claim compliance with ASD-STE100. Lingua uses its own Simplified Technical English rules.
+Lingua does not claim compliance with ASD-STE100. Lingua uses its own
+Simplified Technical English rules.
+
+## Scope
+
+1. Every Markdown document in the ecosystem must follow these rules.
+2. Every document must use each locked term only in its locked meaning.
+   The locked-term dictionary is `docs/locked-terms.md`.
+3. If a document needs a term that the dictionary does not list and the
+   meaning is ambiguous, add a dictionary entry before first use.
+4. A document must not use a term listed under "Open terms" as a state
+   name or as a decision.
+5. Agent-to-agent message content follows the Lingua lexicons and
+   grammar; this standard governs the human-readable content around the
+   messages (documentation, reports, instructions).
 
 ## Rules
 

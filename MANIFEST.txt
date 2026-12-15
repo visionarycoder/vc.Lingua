@@ -5,6 +5,7 @@ docs/enterprise-software-ontology.md
 docs/extension-model.md
 docs/introduction.md
 docs/language-guide.md
+docs/locked-terms.md
 docs/reading-lingua.md
 docs/relations.md
 docs/representation-profiles.md
