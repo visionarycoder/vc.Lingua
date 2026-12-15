@@ -2,7 +2,7 @@
 
 Ont.Software.v1 defines general enterprise software-development concepts. Product-specific and methodology-specific concepts belong in extension ontologies.
 
-Examples:
+Illustration:
 
     Ont.CSharp.v1
     Ont.DotNet.v1

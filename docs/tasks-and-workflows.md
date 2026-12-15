@@ -6,14 +6,14 @@ Assignment and ownership are different facts. Assignment does not transfer owner
 
 A Task dependency graph must not contain a cycle.
 
-Example task definition:
+Example (Wire message):
 
-    Decl Task#validate-auth := Val Spec#auth [Frmw=.NET,Lang=C#]
+    Lingua.v1 @validator<<manager#m9:Decl wta#validate-auth := va sp#auth [fr=".NET",cla="C#"]
 
-Example managed request:
+Example (Wire message):
 
-    Lingua.v1 @validator<<manager#m10:Req Wkfl#auth/Task#validate-auth
+    Lingua.v1 @validator<<manager#m10:Req wo#auth/wta#validate-auth
 
-Example Attempt state:
+Example (Wire message):
 
-    Lingua.v1 @manager<<validator#m11:Decl Wkfl#auth/Task#validate-auth/Atmp#1 -> Act
+    Lingua.v1 @manager<<validator#m11:Decl wo#auth/wta#validate-auth/at#1 -> ac

@@ -6,7 +6,7 @@ Lingua v1 has two lexical profiles. The profiles share one semantic model.
 
 `Lex.Human.v1` uses full ontology terms. It is structured Lingua for people. Human is a rendering. It is not transmitted between agents and is not the stored wire representation.
 
-Example:
+Example (Human message):
 
     Lingua.v1 @validator<<scribe#m42:Req Validate Specification#auth -> Complete
 
@@ -14,7 +14,7 @@ Example:
 
 `Lex.Wire.v1` is the default agent-to-agent profile. It uses lowercase codes of two to four characters. Wire uses the same grammar as Human.
 
-Example:
+Example (Wire message):
 
     Lingua.v1 @validator<<scribe#m42:Req va sp#auth -> sco
 

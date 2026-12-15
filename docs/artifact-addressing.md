@@ -8,17 +8,17 @@ An ArtifactId, ArtifactAddress, ArtifactSpace, ArtifactContext, and ArtifactRevi
 - An ArtifactContext defines the base context for a local reference.
 - An ArtifactRevision identifies a recorded version or snapshot.
 
-A local reference:
+A local reference (Human LOCAL-REFERENCE):
 
-    Svc#orders
+    Service#orders
 
-A qualified ArtifactAddress:
+A qualified ArtifactAddress (Human PATH-REFERENCE):
 
-    Soln#commerce/App#ordering/Svc#orders
+    Solution#commerce/Application#ordering/Service#orders
 
-A code address:
+A code address (Human PATH-REFERENCE):
 
-    Repo#commerce/Proj#ordering/Clas#order-manager/Meth#create
+    Repository#commerce/Project#ordering/Class#order-manager/Method#create
 
 A slash specifies semantic containment. A slash does not specify a file-system path.
 

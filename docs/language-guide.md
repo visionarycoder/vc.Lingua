@@ -11,6 +11,8 @@ Lingua is a structured symbolic language for software-development agents.
 
 ## Canonical Wire example
 
-    Lingua.v1 @validator<<scribe#m42:Req va sp#auth [fr=.NET,cla=C#] -> sco
+Example (Wire message):
+
+    Lingua.v1 @validator<<scribe#m42:Req va sp#auth [fr=".NET",cla="C#"] -> sco
 
 The same semantic message can use another Lex profile. Translation always resolves through the ontology semantic identifier.

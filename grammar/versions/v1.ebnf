@@ -33,8 +33,9 @@ REFERENCE = LOCAL-REFERENCE | PATH-REFERENCE ;
 LOCAL-REFERENCE = SUBJECT "#" ID ;
 PATH-REFERENCE = ADDRESS-SEGMENT "/" ADDRESS-SEGMENT {"/" ADDRESS-SEGMENT} ;
 ADDRESS-SEGMENT = SUBJECT "#" ID ;
-TASK-REFERENCE = TASK-TOKEN "#" ID | TASK-PATH ;
-TASK-PATH = ADDRESS-SEGMENT {"/" ADDRESS-SEGMENT} ;
+TASK-REFERENCE = TASK-PATH ;
+TASK-PATH = TASK-ADDRESS-SEGMENT {"/" TASK-ADDRESS-SEGMENT} ;
+TASK-ADDRESS-SEGMENT = TASK-TOKEN "#" ID ;
 RESULT = "->" SP STATE ;
 
 ERROR-BODY = REFERENCE SP ERROR-CODE [SP ATTRIBUTES] ;
@@ -83,4 +84,9 @@ DIGIT = "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" ;
 
 (* SUBJECT, ACTION, STATE, RELATION, CONSTRAINT-TOKEN, TASK-TOKEN, and TOKEN
    come from the active ontology and lexicon profile.
+   TASK-TOKEN is a subject token whose ontology concept belongs to the work
+   domain, the work.* concepts. Every segment of TASK-PATH uses TASK-TOKEN.
+   ERROR-CODE is the shape E followed by three digits. A well-formed code that
+   the loaded Err package does not define is a semantic error. The receiver
+   rejects the message with E100 and does not accept the code silently.
    STRING-CHAR is any character except the double quote that ends the string. *)
