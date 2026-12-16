@@ -1,0 +1,11 @@
+domain: order
+concepts:
+  - { id: order.order, name: Order, description: "An Order instructs a broker, venue, or other execution handler to buy or sell a specified quantity of an Instrument under stated terms." }
+  - { id: order.side, name: OrderSide, description: "An OrderSide identifies whether an Order instructs the handler to buy or sell." }
+  - { id: order.type, name: OrderType, description: "An OrderType classifies the execution conditions of an Order, such as market or limit." }
+  - { id: order.time-in-force, name: TimeInForce, description: "A TimeInForce specifies when an Order or its remaining quantity expires or must be canceled." }
+  - { id: order.limit-price, name: LimitPrice, description: "A LimitPrice is the highest permitted execution price for a buy Order or the lowest permitted execution price for a sell Order with a price limit." }
+  - { id: order.event, name: OrderEvent, description: "An OrderEvent records a change or reported occurrence in the lifecycle of an Order." }
+  - { id: order.state, name: OrderState, description: "An OrderState describes the lifecycle condition of an Order at a point in time." }
+  - { id: order.cancellation, name: OrderCancellation, description: "An OrderCancellation ends the eligibility of an Order's unfilled quantity for future execution." }
+  - { id: order.rejection, name: OrderRejection, description: "An OrderRejection records a handler's refusal to accept an Order." }

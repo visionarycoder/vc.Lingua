@@ -119,6 +119,56 @@ for path in ["lexicons/human/v1.yaml", "lexicons/wire/v1.yaml"]:
     check(st == manifest_status,
           f"{path}: status {st!r} does not agree with the language manifest status {manifest_status!r}")
 
+
+# 4c. Registered industry ontologies
+domain_concepts = {}
+for manifest_path in man.get("domainOntologies", []):
+    spec = load(manifest_path)
+    ontology = spec["id"]
+    check(ontology != man["ontology"] and ontology not in domain_concepts,
+          f"{manifest_path}: duplicate ontology ID {ontology}")
+    check(spec.get("status") in STATUS_VALUES, f"{ontology}: invalid status")
+    check(isinstance(spec.get("scope"), str) and bool(spec["scope"].strip()),
+          f"{ontology}: missing scope")
+    dependencies = spec["dependencies"]
+    check(len(set(dependencies)) == len(dependencies),
+          f"{ontology}: duplicate dependencies")
+    check(ontology not in dependencies and set(dependencies) <= domain_concepts.keys(),
+          f"{ontology}: register each dependency before its dependents")
+
+    base = os.path.dirname(manifest_path)
+    paths = sorted(glob.glob(os.path.join(base, spec["concepts"], "*.yaml")))
+    check(bool(paths), f"{ontology}: no concept files")
+    concepts = [concept for path in paths for concept in load(path)["concepts"]]
+    ids = {concept["id"] for concept in concepts}
+    names = {concept["name"] for concept in concepts}
+    check(len(ids) == len(concepts), f"{ontology}: duplicate concept IDs")
+    check(len(names) == len(concepts), f"{ontology}: duplicate concept names")
+    for concept in concepts:
+        check(set(concept) <= {"id", "name", "description", "direction"},
+              f"{ontology}:{concept['id']}: unexpected concept fields")
+        check(bool(re.fullmatch(r"[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)+", concept["id"])),
+              f"{ontology}:{concept['id']}: invalid local ID")
+    domain_concepts[ontology] = ids
+
+    if "rules" in spec:
+        rules = load(os.path.join(base, spec["rules"]))["rules"]
+        check(bool(rules), f"{ontology}: no rules")
+        check(len({rule["id"] for rule in rules}) == len(rules),
+              f"{ontology}: duplicate rule IDs")
+        permitted = {ontology, *dependencies}
+        for rule in rules:
+            check(isinstance(rule.get("requirement"), str) and bool(rule["requirement"].strip()),
+                  f"{ontology}:{rule['id']}: missing requirement")
+            references = rule["references"]
+            check(bool(references) and len(set(references)) == len(references),
+                  f"{ontology}:{rule['id']}: missing or duplicate references")
+            for reference in references:
+                owner, separator, local_id = reference.partition(":")
+                check(bool(separator) and owner in permitted
+                      and local_id in domain_concepts.get(owner, set()),
+                      f"{ontology}:{rule['id']}: unresolved or undeclared reference {reference}")
+
 # 5. Grammar terminals
 ebnf = open("grammar/versions/v1.ebnf", encoding="utf-8").read()
 ebnf_code = re.sub(r"\(\*.*?\*\)", " ", ebnf, flags=re.S)

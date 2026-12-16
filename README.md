@@ -2,7 +2,7 @@
 
 Lingua is a deterministic symbolic language for communication between software-development agents. The primary domain is enterprise application development.
 
-Repository version: 0.5.0. See [VERSION.md](VERSION.md) for the versioning rules and change history.
+Repository version: 0.6.0. See [VERSION.md](VERSION.md) for the versioning rules and change history.
 
 This package defines:
 
@@ -13,6 +13,8 @@ This package defines:
 - `Lex.Wire.v1`
 - `Err.v1`
 - artifact addressing, containment, relations, tasks, workflows, validation, versioning, and extension rules
+
+The package also registers two Financial Services ontologies. [Trading and Day Trading](docs/trading-and-day-trading.md) describes their scope and dependency.
 
 ## Normative principles
 

@@ -1,0 +1,7 @@
+id: Ont.FinancialServices.DayTrading.v1
+status: draft
+scope: Session-based trading activity classified within a trading day and evaluated under an explicit intraday policy.
+dependencies:
+  - Ont.FinancialServices.Trading.v1
+concepts: ../concepts
+rules: ../rules/v1.yaml

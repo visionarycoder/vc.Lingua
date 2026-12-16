@@ -1,0 +1,11 @@
+domain: market
+concepts:
+  - { id: market.instrument, name: Instrument, description: "An Instrument identifies a financial asset or contract that participants can trade." }
+  - { id: market.venue, name: TradingVenue, description: "A TradingVenue identifies a market or facility through which participants can execute trades." }
+  - { id: market.session, name: TradingSession, description: "A TradingSession is a defined interval and phase of trading under a market schedule." }
+  - { id: market.trading-calendar, name: TradingCalendar, description: "A TradingCalendar defines trading dates and session schedules for a specified market or instrument, including its time basis." }
+  - { id: market.quote, name: Quote, description: "A Quote records an indicated bid or offer for an Instrument at an observation time, with size when available." }
+  - { id: market.bid, name: Bid, description: "A Bid indicates a price at which a participant is willing to buy an Instrument." }
+  - { id: market.offer, name: Offer, description: "An Offer indicates a price at which a participant is willing to sell an Instrument." }
+  - { id: market.trade, name: MarketTrade, description: "A MarketTrade records an executed transaction in an Instrument with its price, quantity, and execution time." }
+  - { id: market.trading-halt, name: TradingHalt, description: "A TradingHalt temporarily suspends trading for an Instrument or market under the applicable market rules." }

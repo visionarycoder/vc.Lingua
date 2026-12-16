@@ -1,0 +1,23 @@
+domain: intraday
+concepts:
+  - id: intraday.trading-day
+    name: TradingDay
+    description: A TradingDay is a named interval in a specified trading calendar and time zone. The interval can span a local midnight or contain more than one TradingSession.
+  - id: intraday.day-trading-policy
+    name: DayTradingPolicy
+    description: A DayTradingPolicy defines the calendar, account and instrument scope, fill-matching basis, and any cutoff and exposure criteria used to classify and evaluate intraday activity.
+  - id: intraday.fill-allocation
+    name: IntradayFillAllocation
+    description: An IntradayFillAllocation assigns a positive quantity from an entry Fill to a closing Fill for the same account and instrument under the matching basis of a DayTradingPolicy.
+  - id: intraday.same-day-round-trip
+    name: SameDayRoundTrip
+    description: A SameDayRoundTrip groups one or more IntradayFillAllocations that close assigned quantities opened during the same TradingDay under a DayTradingPolicy.
+  - id: intraday.exposure-cutoff
+    name: IntradayExposureCutoff
+    description: An IntradayExposureCutoff identifies the instant at which a DayTradingPolicy assesses exposure across its defined scope.
+  - id: intraday.cutoff-exposure
+    name: IntradayCutoffExposure
+    description: An IntradayCutoffExposure records the observed Position exposure for an account and instrument at an IntradayExposureCutoff.
+  - id: intraday.cutoff-assessment
+    name: IntradayCutoffAssessment
+    description: An IntradayCutoffAssessment records the evaluation of IntradayCutoffExposure against the applicable DayTradingPolicy criteria.

@@ -1,0 +1,30 @@
+id: Ont.FinancialServices.Trading.Rules.v1
+rules:
+  - id: trading.fill-order
+    references:
+      - Ont.FinancialServices.Trading.v1:execution.fill
+      - Ont.FinancialServices.Trading.v1:order.order
+    requirement: Each Fill must identify one Order. Multiple Fills can identify the same Order.
+  - id: trading.fill-quantity
+    references:
+      - Ont.FinancialServices.Trading.v1:execution.fill
+      - Ont.FinancialServices.Trading.v1:execution.cumulative-filled-quantity
+      - Ont.FinancialServices.Trading.v1:order.order
+    requirement: >-
+      CumulativeFilledQuantity must equal the sum of the effective Fill quantities
+      for the Order at the stated time, using compatible units.
+  - id: trading.cancellation-history
+    references:
+      - Ont.FinancialServices.Trading.v1:order.cancellation
+      - Ont.FinancialServices.Trading.v1:execution.fill
+      - Ont.FinancialServices.Trading.v1:execution.remaining-order-quantity
+    requirement: >-
+      For an OrderCancellation that ends the whole Order, RemainingOrderQuantity
+      must be zero after the cancellation takes effect. The cancellation must
+      preserve Fills that were effective before it took effect.
+  - id: trading.position-context
+    references:
+      - Ont.FinancialServices.Trading.v1:position.position
+      - Ont.FinancialServices.Trading.v1:trading.account
+      - Ont.FinancialServices.Trading.v1:market.instrument
+    requirement: Each Position must identify its TradingAccount, Instrument, and valuation or observation time.

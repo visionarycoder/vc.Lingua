@@ -11,6 +11,7 @@ docs/relations.md
 docs/representation-profiles.md
 docs/semantic-validation.md
 docs/tasks-and-workflows.md
+docs/trading-and-day-trading.md
 docs/versioning.md
 docs/writing-standard.md
 errors/versions/v1.yaml
@@ -20,6 +21,16 @@ lexicons/human/v1.yaml
 lexicons/wire/v1.yaml
 LICENSE
 MANIFEST.txt
+ontology/financial-services/day-trading/concepts/intraday.yaml
+ontology/financial-services/day-trading/rules/v1.yaml
+ontology/financial-services/day-trading/versions/v1.yaml
+ontology/financial-services/trading/concepts/execution.yaml
+ontology/financial-services/trading/concepts/market.yaml
+ontology/financial-services/trading/concepts/order.yaml
+ontology/financial-services/trading/concepts/position.yaml
+ontology/financial-services/trading/concepts/trading.yaml
+ontology/financial-services/trading/rules/v1.yaml
+ontology/financial-services/trading/versions/v1.yaml
 ontology/software/concepts/actions.yaml
 ontology/software/concepts/architecture.yaml
 ontology/software/concepts/code.yaml

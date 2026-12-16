@@ -1,0 +1,6 @@
+domain: trading
+concepts:
+  - { id: trading.account, name: TradingAccount, description: "A TradingAccount identifies the account to which trading activity and Positions are attributed." }
+  - { id: trading.risk-check, name: TradingRiskCheck, description: "A TradingRiskCheck evaluates trading activity against stated risk criteria at a specified time." }
+  - { id: trading.limit, name: TradingLimit, description: "A TradingLimit sets a permitted bound on a specified trading measure for a defined scope." }
+  - { id: trading.restriction, name: TradingRestriction, description: "A TradingRestriction defines a condition that limits or prohibits trading activity within a defined scope." }
