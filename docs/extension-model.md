@@ -21,4 +21,4 @@ A rule declares an ID, a requirement, and its concept references. A concept refe
 
 [Trading and Day Trading](trading-and-day-trading.md) are the first registered industry ontologies. The Day Trading manifest depends on Trading. The [U.S. Legal ontology](us-legal-ontology.md) registers independently.
 
-Register an ontology's Human and Wire mappings together under `domainLexicons` in the language manifest. Each file declares its base profile and ontology version, then maps each local concept ID to one token. The validator checks token uniqueness across all mappings loaded into a profile. See [Representation profiles](representation-profiles.md#industry-vocabularies).
+Register an ontology's Human and Wire mappings together under `domainLexicons` in the language manifest. Keep each mapping file in its ontology package under <code>lexicons/human/</code> or <code>lexicons/wire/</code>. The file declares its base profile and ontology version, then maps each local concept ID to one token. The validator checks token uniqueness across all mappings loaded into a profile. See [Representation profiles](representation-profiles.md#industry-vocabularies).
