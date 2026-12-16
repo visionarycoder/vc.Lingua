@@ -19,7 +19,7 @@ A plaintiff files a civil complaint in a stated forum and seeks damages. Record 
 
 ## Scope and sources
 
-The [semantic rules](../ontology/legal/us/rules/v1.yaml) govern how to record facts, authority, and procedure. Jurisdiction-specific deadlines, jurisdictional thresholds, causes of action, and procedural requirements belong in separately scoped extensions or source references. The first package focuses on vocabulary shared across federal and state practice. It leaves detailed local, territorial, tribal, and practice-area vocabulary to future extensions. The registered ontology is available as a specification asset. Its terms require a versioned lexicon before they can appear in Human or Wire messages.
+The [semantic rules](../ontology/legal/us/rules/v1.yaml) govern how to record facts, authority, and procedure. Jurisdiction-specific deadlines, jurisdictional thresholds, causes of action, and procedural requirements belong in separately scoped extensions or source references. The first package focuses on vocabulary shared across federal and state practice. It leaves detailed local, territorial, tribal, and practice-area vocabulary to future extensions. The [Human and Wire profiles](representation-profiles.md#industry-vocabularies) include mappings for this ontology.
 
 - [U.S. Courts glossary](https://www.uscourts.gov/glossary)
 - [Federal rules of practice and procedure](https://www.uscourts.gov/forms-rules/current-rules-practice-procedure)

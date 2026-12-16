@@ -19,4 +19,4 @@ A technical design can trace a service and its test case to the Trading rule <co
 
 ## Scope
 
-These packages define terms and invariants for describing trading. Trading venue procedures, asset-class conventions, jurisdiction-specific classifications, and particular risk limits need separately defined rules. The registered packages are available as ontology assets. The existing Human and Wire profiles resolve Software terms. Encoding trading terms in Lingua messages requires a versioned profile and a deterministic way to select the active ontology set.
+These packages define terms and invariants for describing trading. Trading venue procedures, asset-class conventions, jurisdiction-specific classifications, and particular risk limits need separately defined rules. The [Human and Wire profiles](representation-profiles.md#industry-vocabularies) include mappings for both packages.

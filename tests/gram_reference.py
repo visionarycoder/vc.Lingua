@@ -11,6 +11,7 @@ it loads from paths relative to the repository root:
     lexicons/wire/v1.yaml            Lex.Wire.v1 token mappings
     lexicons/human/v1.yaml           Lex.Human.v1 token mappings
     ontology/software/concepts/*.yaml  Ont.Software.v1 concepts
+    language/versions/v1.yaml       industry ontology and lexicon registry
     errors/versions/v1.yaml          Err.v1 error codes
 
 Semantic validation follows docs/semantic-validation.md steps 1-4:
@@ -94,8 +95,8 @@ class Profile:
 
     def __init__(self, name, lexicon_path, concepts_path):
         self.name = name
-        lexicon_path = os.path.join(ROOT, lexicon_path)
-        data = yaml.safe_load(open(lexicon_path, encoding="utf-8"))
+        data = load_yaml(lexicon_path)
+        self.id = data["id"]
         self.tok2concept = {m["token"]: m["concept"] for m in data["mappings"]}
         self.concept2tok = {m["concept"]: m["token"] for m in data["mappings"]}
         self.categories = {}   # token -> domain (action/state/relation/constraint/subject)
@@ -116,6 +117,27 @@ class Profile:
             doc = yaml.safe_load(open(path, encoding="utf-8"))
             for concept in doc.get("concepts", []):
                 self.ontology_ids.add(concept["id"])
+
+    def add_domain(self, lexicon_path, ontology, concepts_path):
+        data = load_yaml(lexicon_path)
+        if data["base"] != self.id or data["profile"] != self.name or data["ontology"] != ontology:
+            raise ValueError(f"{lexicon_path}: lexicon metadata does not match the active profile")
+        concept_ids = set()
+        for path in sorted(glob.glob(os.path.join(ROOT, concepts_path))):
+            concept_ids.update(concept["id"] for concept in load_yaml(path)["concepts"])
+
+        for mapping in data["mappings"]:
+            local_id, token = mapping["concept"], mapping["token"]
+            qualified = f"{ontology}:{local_id}"
+            if local_id not in concept_ids:
+                raise ValueError(f"{lexicon_path}: unknown concept {local_id!r}")
+            if token in self.tok2concept or qualified in self.concept2tok:
+                raise ValueError(f"{lexicon_path}: duplicate mapping for {token!r} or {qualified!r}")
+            domain = local_id.split(".")[0]
+            self.tok2concept[token] = qualified
+            self.concept2tok[qualified] = token
+            self.categories[token] = domain if domain in SPECIAL_DOMAINS else "subject"
+            self.ontology_ids.add(qualified)
 
     def concept_of(self, token):
         return self.tok2concept.get(token)
@@ -655,13 +677,27 @@ def parse_fragment(text, profile, production):
     return ast, []
 
 
+def load_yaml(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as stream:
+        return yaml.safe_load(stream)
+
+
 def load_profiles():
-    return {
-        "wire": Profile("wire", "lexicons/wire/v1.yaml",
-                        "ontology/software/concepts/*.yaml"),
-        "human": Profile("human", "lexicons/human/v1.yaml",
-                         "ontology/software/concepts/*.yaml"),
+    profiles = {
+        name: Profile(name, f"lexicons/{name}/v1.yaml", "ontology/software/concepts/*.yaml")
+        for name in ("wire", "human")
     }
+    manifest = load_yaml("language/versions/v1.yaml")
+    domain_lexicons = manifest.get("domainLexicons", {})
+    for manifest_path in manifest.get("domainOntologies", []):
+        ontology = load_yaml(manifest_path)
+        ontology_id = ontology["id"]
+        if ontology_id not in domain_lexicons:
+            continue
+        concepts_path = os.path.join(os.path.dirname(manifest_path), ontology["concepts"], "*.yaml")
+        for name, profile in profiles.items():
+            profile.add_domain(domain_lexicons[ontology_id][name], ontology_id, concepts_path)
+    return profiles
 
 
 def main(argv):
