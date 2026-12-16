@@ -1,5 +1,11 @@
 vc.Lingua repository manifest (Lingua v1 specification package)
+.claude/settings.json
+.codex/hooks.json
+.gemini/settings.json
 .gitignore
+AGENTS.md
+CLAUDE.md
+docs/agent-consumption.md
 docs/artifact-addressing.md
 docs/enterprise-software-ontology.md
 docs/extension-model.md
@@ -16,6 +22,7 @@ docs/us-legal-ontology.md
 docs/versioning.md
 docs/writing-standard.md
 errors/versions/v1.yaml
+GEMINI.md
 grammar/versions/v1.ebnf
 language/versions/v1.yaml
 lexicons/human/v1.yaml
@@ -68,4 +75,5 @@ README.md
 tests/gram_reference.py
 tests/README.md
 tests/validate_lingua.py
+tools/agent_entry.py
 VERSION.md
