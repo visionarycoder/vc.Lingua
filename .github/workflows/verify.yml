@@ -15,6 +15,7 @@ jobs:
       - run: python -m pip install PyYAML==6.0.3
       - run: python tests/validate_lingua.py
       - run: python tests/test_export_spec.py
+      - run: python tests/test_message_conformance.py
       - name: Verify the committed specification export
         run: |
           python tools/export_spec.py "$RUNNER_TEMP/day-trading" --ontology Ont.FinancialServices.DayTrading.v1 --profile wire
