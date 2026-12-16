@@ -1,3 +1,10 @@
+---
+title: "Reading Lingua"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Reading Lingua
 
 Read a Lingua message from left to right.
@@ -12,7 +19,7 @@ Meaning:
 2. `@validator` identifies the recipient.
 3. `<<scribe` identifies the sender.
 4. `#m42` identifies the Message.
-5. `Req` means Request.
+5. `Req` identifies the request body.
 6. `va` means Validate in `Lex.Wire.v1`.
 7. `sp#auth` identifies Specification `auth`.
 8. `-> sco` states the expected result, Complete.
@@ -21,4 +28,14 @@ Human explanation:
 
 > Scribe sends a request to Validator. Validator must validate the `auth` Specification. The expected state is Complete.
 
-Square brackets contain Constraints. Curly braces contain metadata. A slash specifies containment in an ArtifactAddress.
+The envelope may omit the message identifier. A message body that references another message, such as an acknowledgement, carries the identifier in that body.
+
+Square brackets contain constraints. Curly braces contain attributes. A slash specifies containment in an [ArtifactAddress](artifact-addressing.md).
+
+The same form can refer to an industry concept. The Wire token `or` resolves to Trading's `order.order`.
+
+Example (Wire message):
+
+    Lingua.v1 @validator<<scribe#m43:Req va or#order-one -> sco
+
+See the [Human and Wire profiles](representation-profiles.md) for corresponding Human examples.

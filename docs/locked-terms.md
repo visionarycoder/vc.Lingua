@@ -1,3 +1,10 @@
+---
+title: "Locked-term dictionary"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Locked-term dictionary
 
 This dictionary locks the meaning of terms that the ecosystem uses in more
@@ -31,9 +38,10 @@ Rules:
 | frozen | Component status. A frozen component passed the freeze gate (four criteria in vc.Lingua/docs/versioning.md#freeze-gate). A frozen component does not change except through a documented exception. "Frozen" never means "the idea is confirmed": nothing freezes until it is validated in practice (CEO decision D6). | vc.Lingua/docs/versioning.md#freeze-gate |
 | gate | Two meanings, both locked; context decides which one applies, and a sentence must not mix them. (1) Repository gate: a check command that must pass before commit or merge, listed in the repository AGENTS.md. (2) Readiness gate: a lifecycle gate (for example `ready`, `design`, `planned`) that controls dispatch in vc.Framework. | (1) repository AGENTS.md files; (2) vc.Framework/docs/operations.md |
 | lock, pin | To record the exact commit SHA of a component in a lock file (framework-lock.json, PIN.json). Pinned: the SHA or hash is verified at runtime; a mismatch is an error, not a warning. | vc.Framework/framework-lock.json; vc.Agentic/tools/lingua_validate/README.md |
-| message (Lingua message) | A communication unit in the Lingua.v1 format, exchanged between agents. A message has a version envelope, sender, recipient, message identifier, and one body. | vc.Lingua/grammar/versions/v1.ebnf |
+| message (Lingua message) | A communication unit in the Lingua.v1 format, exchanged between agents. A message has a version, recipient, sender, optional envelope message identifier, and one body. | [Gram.v1](../grammar/versions/v1.ebnf) |
+| profile | A representation with registered mappings for the same semantic identifiers. Human uses readable terms. Wire uses compact codes. | [Representation profiles](representation-profiles.md) |
 | review states | The workflow review states are locked: InReview (rev) = the work is complete and waits for review; Approved (sap) = a reviewer accepted the work; Rejected (rej) = a reviewer requested changes. Ready (sre) is the pre-work state; do not use Ready to mean review-ready. | vc.Lingua/ontology/software/workflow/v1.yaml; vc.Lingua/lexicons/wire/v1.yaml |
-| specification | Two meanings, both locked. (1) Specification (human profile) / sp (wire): a work-domain item that describes required behavior. (2) specification package: the vendored Lingua v1 definition files (lexicons, grammar, ontology, error codes) that a validator checks against. | (1) vc.Lingua/ontology/software/work/*; (2) vc.Agentic/tools/lingua_validate/spec/PIN.json |
+| specification | Two meanings, both locked. (1) Specification (human profile) / sp (wire): a work-domain item that describes required behavior. (2) specification package: the vendored Lingua v1 definition files (lexicons, grammar, ontologies, error codes) that a validator checks against. | (1) [Software work concepts](../ontology/software/concepts/work.yaml), (2) [Lingua package manifest](../MANIFEST.txt) |
 | Standard Technical English (STE) | The writing standard defined in vc.Lingua/docs/writing-standard.md. The ecosystem does not claim compliance with ASD-STE100. | vc.Lingua/docs/writing-standard.md |
 | status | Two meanings, both locked; a document must not mix them. (1) Component or document status: `draft` or `frozen`. (2) Task or attempt lifecycle state: a state in the loaded workflow lifecycle table (for example Pending, Ready, Active, Complete). | (1) vc.Lingua/docs/versioning.md#component-status; (2) vc.Lingua/ontology/software/workflow/v1.yaml |
 | suite | A governed application project built on the framework (for example vc.App.Latimessis). A suite consumes the framework repositories; a suite does not edit them. | vc.Governance AGENTS.md |

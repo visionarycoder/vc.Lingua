@@ -1,3 +1,10 @@
+---
+title: "Versioning"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Versioning
 
 Lingua components can evolve independently.
@@ -7,22 +14,25 @@ Illustration:
     Lingua.v1
     Gram.v1
     Ont.Software.v1
+    Ont.FinancialServices.Trading.v1
+    Ont.FinancialServices.DayTrading.v1
+    Ont.Legal.US.v1
     Lex.Human.v1
     Lex.Wire.v1
     Err.v1
 
-A new ontology concept does not automatically require a new Lingua grammar version.
+A manifest revision can register new ontology or lexicon versions while retaining the language and grammar versions. [Repository version history](../VERSION.md) records package changes separately.
 
 Published semantic identifiers must not change meaning. Published tokens must not change meaning within a lexicon profile lineage. Deprecated definitions remain resolvable for historical messages.
 
-A persisted history should retain the original wire representation and the profile identity that parsed it.
+A persisted history should retain the original Wire representation and the profile identity that parsed it. Retain the exact specification revision when a replay must load the same set of registered mappings.
 
 ## Component status
 
-Every published component declares a `status` in its version manifest.
+The language, ontology, lexicon, and error metadata declare their status. The grammar file is selected by the language manifest.
 
-- `draft` - the component may change in any way. No compatibility guarantee is made. Consumers must not build irreversible dependencies on a draft component.
-- `frozen` - published semantic identifiers and tokens must not change meaning within the component's lineage. Deprecated definitions remain resolvable for historical messages.
+- `draft` means the component is under revision and follows the permitted-change window below.
+- `frozen` means the component passed the freeze gate. Published identifiers and tokens retain their meanings within the component's lineage. Deprecated definitions remain resolvable for historical messages.
 
 ### Freeze gate
 
@@ -39,4 +49,4 @@ Until a freeze decision exists, every component remains `draft`, including lexic
 
 While `draft`, changes are additive: new concepts, new tokens, new grammar alternatives, and corrections to examples or documentation. Within the draft window, additive changes do not bump the component version. Once a token or identifier has appeared in a governed message, changing its meaning requires a new version, even while the component is draft.
 
-The Gram.v1 disambiguation (work-domain task references, the error-code rejection rule, and the lexical analysis contract) lands in Gram.v1 as an additive change while Lingua.v1 is draft.
+The current [Lingua.v1 manifest](../language/versions/v1.yaml) records the permitted changes. The draft reference tooling accepts the documented examples under the registered baseline and industry lexicons.

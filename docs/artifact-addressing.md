@@ -1,3 +1,10 @@
+---
+title: "Artifact addressing"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Artifact addressing
 
 An ArtifactId, ArtifactAddress, ArtifactSpace, ArtifactContext, and ArtifactRevision are different concepts.
@@ -18,8 +25,16 @@ A qualified ArtifactAddress (Human PATH-REFERENCE):
 
 A code address (Human PATH-REFERENCE):
 
-    Repository#commerce/Project#ordering/Class#order-manager/Method#create
+    Repository#commerce/Project#ordering/Namespace#ordering-domain/Class#order-manager/Method#create
 
 A slash specifies semantic containment. A slash does not specify a file-system path.
 
-A local reference must have one match in the active ArtifactContext. The resolver must not guess when a local reference is ambiguous.
+A local reference must have one match in the active ArtifactContext. The reference parser checks the shape and subject tokens. A consuming runtime looks up the actual artifact and validates the containment path. The [Software containment table](../ontology/software/containment/v1.yaml) defines allowed parent and child types and requires at most one canonical container per artifact.
+
+For industry references, the selected profile resolves the subject token to an ontology version and local concept ID. The instance identifier after `#` is resolved separately in the active artifact context.
+
+Example (Human LOCAL-REFERENCE):
+
+    CivilComplaint#complaint-one
+
+The error registry defines `E400` for a missing reference and `E401` for an ambiguous reference. Use a qualified address when a local reference has more than one match. [Err.v1](../errors/versions/v1.yaml)

@@ -1,6 +1,13 @@
+---
+title: "Semantic validation"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Semantic validation
 
-Successful parsing does not prove semantic validity.
+The specification defines validation from message syntax through artifact, workflow, and authorization checks.
 
 The processing order is:
 
@@ -15,11 +22,13 @@ The processing order is:
 9. Evaluate Agent capabilities.
 10. Apply external governance and authorization policy.
 
-An ambiguous Artifact reference is an error. The runtime must not use fuzzy matching or language-model inference to choose an Artifact.
+The test-only reference parser covers steps 1 through 4. It loads the baseline Software lexicon and the industry mappings from the [language manifest](../language/versions/v1.yaml) for the selected profile. Industry tokens resolve to ontology-qualified concept IDs. The structural validator checks the package, parses documented examples, and checks all registered industry mappings in both profiles. [Specification tests](../tests/README.md)
+
+A consuming runtime performs the remaining steps. It resolves the referenced artifact instances and evaluates the applicable containment, relation, workflow, and governance rules. Reject an ambiguous artifact reference with `E401`. Resolve the ambiguity using a qualified address supplied by the sender.
 
 ## Error codes
 
-`ERROR-CODE` has the shape `E` followed by three digits. A well-formed code that the loaded Err package does not define is a semantic error. The receiver must reject the message with `E100` and must not accept the code silently.
+`ERROR-CODE` has the shape `E` followed by three digits. A well-formed code absent from [Err.v1](../errors/versions/v1.yaml) is a semantic error. The receiver must reject it with `E100`.
 
 ## Lexical analysis contract
 

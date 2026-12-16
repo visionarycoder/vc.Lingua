@@ -1,3 +1,10 @@
+---
+title: "Lingua Simplified Technical English writing standard"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Lingua Simplified Technical English writing standard
 
 This document defines the writing standard for all human-readable content
@@ -11,14 +18,12 @@ Simplified Technical English rules.
 
 1. Every Markdown document in the ecosystem must follow these rules.
 2. Every document must use each locked term only in its locked meaning.
-   The locked-term dictionary is `docs/locked-terms.md`.
+   Use the [locked-term dictionary](locked-terms.md).
 3. If a document needs a term that the dictionary does not list and the
    meaning is ambiguous, add a dictionary entry before first use.
 4. A document must not use a term listed under "Open terms" as a state
    name or as a decision.
-5. Agent-to-agent message content follows the Lingua lexicons and
-   grammar; this standard governs the human-readable content around the
-   messages (documentation, reports, instructions).
+5. Use the active lexicon and grammar for Lingua messages. Apply this writing standard to explanations, reports, and instructions around those messages.
 
 ## Rules
 
@@ -28,7 +33,7 @@ Simplified Technical English rules.
 4. Use active voice when the actor is important.
 5. Put a condition before the required action when this improves clarity.
 6. Use explicit nouns when a pronoun can be ambiguous.
-7. Use ontology terms exactly and consistently.
+7. Use the registered ontology term for the concept. Qualify the ontology in prose when terms from different domains could be confused.
 8. Remove unnecessary modifiers.
 9. Use positive instructions when possible.
 10. Use `must`, `must not`, `should`, and `may` consistently in normative text.

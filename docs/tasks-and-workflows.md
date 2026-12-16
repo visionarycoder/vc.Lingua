@@ -1,10 +1,19 @@
+---
+title: "Tasks and workflows"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Tasks and workflows
 
 A Task is the durable unit of accountable work. An Attempt is one execution of a Task. A Workflow contains Tasks. The Tasks work toward one Goal.
 
 Assignment and ownership are different facts. Assignment does not transfer ownership.
 
-A Task dependency graph must not contain a cycle.
+A Task dependency graph must be acyclic. A Task can have at most one active Attempt. A retry creates a new Attempt.
+
+The task-reference grammar accepts subjects from the Software work domain. An operation inside a task can reference a registered industry subject through the active profile. [Grammar](../grammar/versions/v1.ebnf)
 
 Example (Wire message):
 
@@ -20,9 +29,7 @@ Example (Wire message):
 
 ## Workflow states
 
-A Task moves through the states in the taskLifecycle table
-(ontology/software/workflow/v1.yaml). An Attempt does not have review
-states. Review is a Task fact.
+The [workflow tables](../ontology/software/workflow/v1.yaml) define the allowed transitions for Tasks and Attempts. Review states apply to the Task.
 
 | State | Meaning | Next states |
 |-------|---------|-------------|
@@ -37,16 +44,18 @@ states. Review is a Task fact.
 | Error | The Task failed. | (terminal) |
 | Canceled | The Task was canceled. | (terminal) |
 
-Review states record review facts. Lingua does not grant authorization.
+An Attempt begins in Pending and can move to Active or Canceled. Active can move to Complete, Blocked, Error, or Canceled. Blocked can return to Active or move to Canceled. Complete, Error, and Canceled are terminal for an Attempt.
+
+A consuming runtime enforces these transitions. Review messages record review facts. External governance determines who can review or approve a Task.
 
 Example (Wire message):
 
-    Lingua.v1 @dev<<reviewer#m12:Decl wo#auth/wta#validate-auth -> rev
+    Lingua.v1 @reviewer<<dev#m12:Decl wo#auth/wta#validate-auth -> rev
 
 Example (Wire message):
 
-    Lingua.v1 @reviewer<<dev#m13:Decl wo#auth/wta#validate-auth -> sap
+    Lingua.v1 @dev<<reviewer#m13:Decl wo#auth/wta#validate-auth -> sap
 
-Example (Wire message):
+Alternative review disposition (Wire message):
 
-    Lingua.v1 @reviewer<<dev#m14:Decl wo#auth/wta#validate-auth -> rej
+    Lingua.v1 @dev<<reviewer#m14:Decl wo#auth/wta#validate-auth -> rej
