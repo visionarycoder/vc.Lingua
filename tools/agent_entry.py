@@ -33,12 +33,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--gemini", action="store_true", help="emit Gemini CLI hook JSON")
+    modes.add_argument("--copilot", action="store_true", help="emit GitHub Copilot hook JSON")
     modes.add_argument("--text", action="store_true", help="print guidance for inspection")
     args = parser.parse_args()
 
     text = entry_text()
     if args.text:
         print(text)
+    elif args.copilot:
+        print(json.dumps({"additionalContext": text}))
     else:
         output = {"additionalContext": text}
         if not args.gemini:

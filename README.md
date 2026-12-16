@@ -12,11 +12,11 @@ Lingua is a structured language for exchanging work requests, facts, state chang
 
 The grammar defines message structure, the ontologies define meaning, the lexicons map terms to tokens, and the error catalog defines stable error codes. A consuming runtime routes messages, resolves live artifact references, and enforces workflow rules. Governance systems make authorization and approval decisions.
 
-Repository version **0.9.0**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
+Repository version **0.10.0**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
 
 ## Agent entry point
 
-Start with [AGENTS.md](AGENTS.md) at the revision your project adopted. It shows where to find concepts and tokens, how to construct messages, and which checks belong to the consuming runtime. [Agent consumption](docs/agent-consumption.md) explains discovery and startup hooks for Codex, Claude Code, Gemini CLI, and OpenCode.
+Start with [AGENTS.md](AGENTS.md) at the revision your project adopted. It shows where to find concepts and tokens, how to construct messages, and which checks belong to the consuming runtime. [Agent consumption](docs/agent-consumption.md) explains discovery and startup hooks for Codex, Claude Code, Gemini CLI, GitHub Copilot, and OpenCode.
 
 ## Repository structure
 
