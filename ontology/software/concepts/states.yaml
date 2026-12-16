@@ -14,3 +14,4 @@ concepts:
   - { id: state.delta, name: Delta }
   - { id: state.approved, name: Approved }
   - { id: state.rejected, name: Rejected }
+  - { id: state.inreview, name: InReview }
