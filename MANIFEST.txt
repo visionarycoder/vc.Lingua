@@ -76,9 +76,13 @@ ontology/software/versions/v1.yaml
 ontology/software/workflow/v1.yaml
 README.md
 tests/gram_reference.py
+tests/message_corpus.json
 tests/README.md
 tests/test_export_spec.py
+tests/test_message_conformance.py
 tests/validate_lingua.py
 tools/agent_entry.py
 tools/export_spec.py
+tools/lingua_grammar.py
+tools/validate_message.py
 VERSION.md

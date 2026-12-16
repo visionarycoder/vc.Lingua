@@ -56,6 +56,18 @@ Each export includes the Software ontology, grammar, and error catalog. Day Trad
 
 Use `export-manifest.json` to verify the exact source commit, selected components, and SHA-256 digests. The exporter preserves the source bytes for every selected asset except the language manifest. It writes a language manifest with registrations for the selected ontologies and profiles. Keep exports outside the source checkout when running the repository inventory check.
 
+## Check Lingua messages
+
+Use the validator from the same checkout as the exported specification. The validator verifies the export inventory and file digests before it loads the selected language data.
+
+```powershell
+uv run --with pyyaml python tools/validate_message.py --spec ../lingua-spec-export --profile wire --input messages.txt
+```
+
+Use `--message` for one message. The tool emits one JSON result for each message. Exit code 0 means the selected conformance checks passed. Exit code 1 means a message failed. Exit code 2 means the input or specification export could not be used.
+
+The validator checks lexical form, grammar, token and concept resolution, and whether a declared Task or Attempt state belongs to its lifecycle. With no artifact context it reports the live checks as unobserved. A runtime caller may supply a context resolver. The calling runtime retains responsibility for current artifact state and authorization.
+
 ## Validate the specification
 
 Run the structural validator from the repository root.
