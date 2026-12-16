@@ -49,7 +49,7 @@ This asks Validator to validate the specification identified as auth, with Compl
 Run the exporter from the adopted Lingua checkout. Select the exact ontology identifiers and the requested lexical profile. The exporter reads committed bytes. Use a new destination directory with an existing parent.
 
 ```powershell
-uv run --with pyyaml python tools/export_spec.py .spec-export --revision HEAD --ontology Ont.FinancialServices.DayTrading.v1 --profile wire
+uv run --with pyyaml python tools/export_spec.py ../lingua-spec-export --revision HEAD --ontology Ont.FinancialServices.DayTrading.v1 --profile wire
 ```
 
 Each export includes the Software ontology, grammar, and error catalog. Day Trading also includes Trading. A U.S. Legal selection needs no Financial Services ontology. Repeat `--ontology` or `--profile` to select multiple components. The default includes all registered domains and both profiles. Select Human for readable Lingua output and Wire for messages between agents.
