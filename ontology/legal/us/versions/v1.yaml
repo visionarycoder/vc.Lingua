@@ -1,0 +1,6 @@
+id: Ont.Legal.US.v1
+status: draft
+scope: Shared United States legal terminology for authority, jurisdiction, proceedings, proof, and dispositions
+dependencies: []
+concepts: ../concepts
+rules: ../rules/v1.yaml

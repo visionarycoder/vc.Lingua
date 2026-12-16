@@ -1,0 +1,9 @@
+domain: forum
+concepts:
+  - { id: forum.legal-system, name: LegalSystem, description: "A system of legal institutions and rules associated with a governing authority." }
+  - { id: forum.forum, name: LegalForum, description: "The court, administrative tribunal, or other adjudicative body in which a matter is heard." }
+  - { id: forum.trial-court, name: TrialCourt, description: "A court that hears cases at the trial level and can receive evidence and determine facts." }
+  - { id: forum.appellate-court, name: AppellateCourt, description: "A court that reviews decisions from another court or tribunal when authorized." }
+  - { id: forum.subject-matter-jurisdiction, name: SubjectMatterJurisdiction, description: "The authority of a forum to hear the category of dispute or proceeding at issue." }
+  - { id: forum.personal-jurisdiction, name: PersonalJurisdiction, description: "A court's authority to exercise adjudicative power over a particular person or entity in a case." }
+  - { id: forum.venue, name: Venue, description: "The legally proper geographic location for a proceeding under the applicable rules." }

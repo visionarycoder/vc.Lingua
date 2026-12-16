@@ -1,0 +1,11 @@
+domain: outcome
+concepts:
+  - { id: outcome.order, name: CourtOrder, description: "A court's direction or ruling that has legal effect in a proceeding." }
+  - { id: outcome.verdict, name: Verdict, description: "A formal determination returned by a jury on issues submitted to it." }
+  - { id: outcome.judgment, name: Judgment, description: "A formal decision entered by a court that resolves rights, liability, or a charge within its stated scope." }
+  - { id: outcome.dismissal, name: Dismissal, description: "A disposition that ends some or all of a claim or proceeding in the forum." }
+  - { id: outcome.settlement, name: Settlement, description: "An agreement that resolves some or all of a dispute." }
+  - { id: outcome.damages, name: Damages, description: "Money awarded or sought as civil relief for a legally recognized injury or loss." }
+  - { id: outcome.injunction, name: Injunction, description: "A court order requiring or prohibiting specified conduct." }
+  - { id: outcome.sentence, name: Sentence, description: "The consequence that a court imposes after a criminal conviction." }
+  - { id: outcome.remand, name: Remand, description: "A direction returning a matter to a lower court, tribunal, or agency for further proceedings." }

@@ -4,15 +4,15 @@ description: "Version and change history of the vc.Lingua specification package.
 document-type: "reference"
 repository: "vc.Lingua"
 language: "Standard Technical English"
-version: "0.6.0"
+version: "0.7.0"
 updated: "2026-12-15"
 ---
 
 # VERSION
 
-0.6.0
+0.7.0
 
-This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software and financial-services ontologies, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
+This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software, financial-services, and U.S. legal ontologies, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
 
 ## Versioning rules
 
@@ -27,6 +27,7 @@ This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.7.0 | 2026-12-15 | Added the U.S. Legal ontology for authority, jurisdiction, proceedings, proof, and outcomes. |
 | 0.6.0 | 2026-12-15 | Added the Trading and Day Trading ontologies, their dependency and rules, and structural validation of registered domain packages. |
 | 0.5.0 | 2026-12-15 | MSG-02: added the InReview review state (concept state.inreview, wire token rev, human token InReview); extended the task lifecycle with InReview, Approved, and Rejected (additive); documented the workflow states; moved the review terms from open terms to locked terms. New concept: MINOR. |
 | 0.4.0 | 2026-12-15 | Extended the Simplified Technical English writing standard to the whole ecosystem; added the locked-term dictionary (docs/locked-terms.md) with open-term records for MSG-02. New concept: MINOR. |

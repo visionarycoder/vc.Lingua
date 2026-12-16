@@ -1,0 +1,9 @@
+domain: participant
+concepts:
+  - { id: participant.litigant, name: Litigant, description: "A person or entity that participates as a party in litigation." }
+  - { id: participant.plaintiff, name: Plaintiff, description: "A party that brings a civil action against a defendant." }
+  - { id: participant.defendant, name: Defendant, description: "A party against whom a civil action or criminal prosecution is brought." }
+  - { id: participant.prosecutor, name: Prosecutor, description: "A government lawyer who conducts a criminal prosecution on behalf of the government." }
+  - { id: participant.counsel, name: LegalCounsel, description: "A lawyer who advises or represents a client in a legal matter." }
+  - { id: participant.witness, name: Witness, description: "A person who gives testimony in a legal proceeding." }
+  - { id: participant.trier-of-fact, name: TrierOfFact, description: "The judge, jury, or other authorized decision-maker who determines disputed facts." }

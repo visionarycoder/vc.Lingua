@@ -12,6 +12,7 @@ docs/representation-profiles.md
 docs/semantic-validation.md
 docs/tasks-and-workflows.md
 docs/trading-and-day-trading.md
+docs/us-legal-ontology.md
 docs/versioning.md
 docs/writing-standard.md
 errors/versions/v1.yaml
@@ -31,6 +32,14 @@ ontology/financial-services/trading/concepts/position.yaml
 ontology/financial-services/trading/concepts/trading.yaml
 ontology/financial-services/trading/rules/v1.yaml
 ontology/financial-services/trading/versions/v1.yaml
+ontology/legal/us/concepts/authority.yaml
+ontology/legal/us/concepts/forum.yaml
+ontology/legal/us/concepts/outcome.yaml
+ontology/legal/us/concepts/participant.yaml
+ontology/legal/us/concepts/procedure.yaml
+ontology/legal/us/concepts/proof.yaml
+ontology/legal/us/rules/v1.yaml
+ontology/legal/us/versions/v1.yaml
 ontology/software/concepts/actions.yaml
 ontology/software/concepts/architecture.yaml
 ontology/software/concepts/code.yaml

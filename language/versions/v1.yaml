@@ -11,6 +11,7 @@ ontology: Ont.Software.v1
 domainOntologies:
   - ontology/financial-services/trading/versions/v1.yaml
   - ontology/financial-services/day-trading/versions/v1.yaml
+  - ontology/legal/us/versions/v1.yaml
 errors: Err.v1
 lexicons:
   - Lex.Human.v1

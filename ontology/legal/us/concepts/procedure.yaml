@@ -1,0 +1,14 @@
+domain: procedure
+concepts:
+  - { id: procedure.civil-action, name: CivilAction, description: "A judicial proceeding in which a party seeks civil relief or a determination of legal rights." }
+  - { id: procedure.criminal-prosecution, name: CriminalProsecution, description: "A proceeding in which the government pursues allegations of a criminal offense." }
+  - { id: procedure.civil-complaint, name: CivilComplaint, description: "A pleading in which a plaintiff states allegations and requests civil relief." }
+  - { id: procedure.answer, name: Answer, description: "A pleading that responds to allegations in a complaint and can raise defenses." }
+  - { id: procedure.civil-claim, name: CivilClaim, description: "An assertion of entitlement to civil relief on a stated factual and legal basis." }
+  - { id: procedure.criminal-charge, name: CriminalCharge, description: "A formal allegation that a person or entity committed a criminal offense." }
+  - { id: procedure.indictment, name: Indictment, description: "A charging document returned by a grand jury that states one or more alleged criminal offenses." }
+  - { id: procedure.information, name: CriminalInformation, description: "A charging document filed by a prosecutor under applicable rules without a grand jury indictment." }
+  - { id: procedure.motion, name: Motion, description: "A request for a court to take a specified action or issue an order." }
+  - { id: procedure.discovery, name: Discovery, description: "A process for obtaining or exchanging information under the procedural rules that govern the matter." }
+  - { id: procedure.service-of-process, name: ServiceOfProcess, description: "The formal delivery of process under rules governing notice of the proceeding." }
+  - { id: procedure.appeal, name: Appeal, description: "A proceeding that seeks review of a decision by an appellate court or other authorized reviewing body." }

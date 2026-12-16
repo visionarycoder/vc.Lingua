@@ -1,0 +1,13 @@
+domain: authority
+concepts:
+  - { id: authority.constitution, name: Constitution, description: "A foundational legal instrument that establishes a government and defines or limits its powers." }
+  - { id: authority.statute, name: Statute, description: "A law enacted by a legislature." }
+  - { id: authority.regulation, name: Regulation, description: "A rule issued by an administrative body under delegated legal authority." }
+  - { id: authority.ordinance, name: Ordinance, description: "A legislative enactment of a local government." }
+  - { id: authority.court-rule, name: CourtRule, description: "A rule that governs practice or procedure within a defined court or court system." }
+  - { id: authority.judicial-opinion, name: JudicialOpinion, description: "A court's written explanation of its reasoning or decision in a case." }
+  - { id: authority.precedent, name: Precedent, description: "A prior judicial decision cited for a legal principle that may guide the resolution of a later issue." }
+  - { id: authority.binding-authority, name: BindingAuthority, description: "Legal authority that the deciding forum must follow on the issue under the applicable rules." }
+  - { id: authority.persuasive-authority, name: PersuasiveAuthority, description: "Legal authority that a deciding forum may consider without being required to follow it." }
+  - { id: authority.legal-citation, name: LegalCitation, description: "A structured reference used to locate a legal source or a particular part of it." }
+  - { id: authority.effective-date, name: EffectiveDate, description: "The date on which a legal provision begins to operate for a specified scope." }

@@ -1,0 +1,9 @@
+domain: proof
+concepts:
+  - { id: proof.allegation, name: Allegation, description: "An assertion that a participant makes about a fact or conduct at issue." }
+  - { id: proof.evidence, name: LegalEvidence, description: "Testimony, documents, objects, or other material offered or considered to establish or contest facts." }
+  - { id: proof.finding-of-fact, name: FindingOfFact, description: "A determination that an authorized decision-maker makes on a factual issue." }
+  - { id: proof.burden-of-proof, name: BurdenOfProof, description: "A responsibility assigned to a party concerning proof of a specified issue." }
+  - { id: proof.standard-of-proof, name: StandardOfProof, description: "The degree of persuasion required to establish a specified issue." }
+  - { id: proof.preponderance, name: PreponderanceOfTheEvidence, description: "A standard of proof that requires the fact at issue to be more likely true than not true." }
+  - { id: proof.beyond-reasonable-doubt, name: BeyondAReasonableDoubt, description: "The criminal proof standard for establishing each element of an offense to support a conviction." }
