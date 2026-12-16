@@ -44,6 +44,18 @@ Example (Wire message):
 
 This asks Validator to validate the specification identified as auth, with Complete as the expected result. [Reading Lingua](docs/reading-lingua.md)
 
+## Export selected specification assets
+
+Run the exporter from the adopted Lingua checkout. Select the exact ontology identifiers and the requested lexical profile. The exporter reads committed bytes. Use a new destination directory with an existing parent.
+
+```powershell
+uv run --with pyyaml python tools/export_spec.py .spec-export --revision HEAD --ontology Ont.FinancialServices.DayTrading.v1 --profile wire
+```
+
+Each export includes the Software ontology, grammar, and error catalog. Day Trading also includes Trading. A U.S. Legal selection needs no Financial Services ontology. Repeat `--ontology` or `--profile` to select multiple components. The default includes all registered domains and both profiles. Select Human for readable Lingua output and Wire for messages between agents.
+
+Use `export-manifest.json` to verify the exact source commit, selected components, and SHA-256 digests. The exporter preserves the source bytes for every selected asset except the language manifest. It writes a language manifest with registrations for the selected ontologies and profiles. Keep exports outside the source checkout when running the repository inventory check.
+
 ## Validate the specification
 
 Run the structural validator from the repository root.
