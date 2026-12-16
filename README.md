@@ -12,7 +12,11 @@ Lingua is a structured language for exchanging work requests, facts, state chang
 
 The grammar defines message structure, the ontologies define meaning, the lexicons map terms to tokens, and the error catalog defines stable error codes. A consuming runtime routes messages, resolves live artifact references, and enforces workflow rules. Governance systems make authorization and approval decisions.
 
-Repository version **0.8.2**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
+Repository version **0.9.0**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
+
+## Agent entry point
+
+Start with [AGENTS.md](AGENTS.md) at the revision your project adopted. It shows where to find concepts and tokens, how to construct messages, and which checks belong to the consuming runtime. [Agent consumption](docs/agent-consumption.md) explains discovery and startup hooks for Codex, Claude Code, Gemini CLI, and OpenCode.
 
 ## Repository structure
 
@@ -27,6 +31,7 @@ Repository version **0.8.2**. The language bundle remains **Lingua.v1**, with dr
 | [lexicons/](lexicons/) | The baseline Human and Wire mappings for Software. Each industry package keeps its own mapping files under its local lexicons directory. |
 | [errors/versions/](errors/versions/) | Err.v1 defines stable syntax, version, ontology, addressing, and workflow error codes. |
 | [docs/](docs/) | Usage guides, domain examples, and rules for documentation, validation, and extensions. |
+| [tools/](tools/) | The read-only startup entry point for agent harnesses. |
 | [tests/](tests/) | The structural validator and a test-only reference parser. The repository file inventory is in [MANIFEST.txt](MANIFEST.txt). |
 
 ## Human and Wire
