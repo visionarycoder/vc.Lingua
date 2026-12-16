@@ -2,8 +2,11 @@ id: Ont.Software.Workflow.v1
 taskLifecycle:
   Pending: [Ready, Canceled]
   Ready: [Active, Canceled]
-  Active: [Complete, Blocked, Error, Canceled]
+  Active: [Complete, Blocked, Error, Canceled, InReview]
   Blocked: [Ready, Canceled]
+  InReview: [Approved, Rejected, Canceled]
+  Approved: [Complete, Canceled]
+  Rejected: [Active, Canceled]
   Complete: []
   Error: []
   Canceled: []

@@ -4,13 +4,13 @@ description: "Version and change history of the vc.Lingua specification package.
 document-type: "reference"
 repository: "vc.Lingua"
 language: "Standard Technical English"
-version: "0.4.0"
+version: "0.5.0"
 updated: "2026-12-15"
 ---
 
 # VERSION
 
-0.3.0
+0.5.0
 
 This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software ontology, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
 
@@ -27,6 +27,7 @@ This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.5.0 | 2026-12-15 | MSG-02: added the InReview review state (concept state.inreview, wire token rev, human token InReview); extended the task lifecycle with InReview, Approved, and Rejected (additive); documented the workflow states; moved the review terms from open terms to locked terms. New concept: MINOR. |
 | 0.4.0 | 2026-12-15 | Extended the Simplified Technical English writing standard to the whole ecosystem; added the locked-term dictionary (docs/locked-terms.md) with open-term records for MSG-02. New concept: MINOR. |
 | 0.3.0 | 2026-12-15 | MSG-10: disambiguated TASK-PATH (task references require work-domain symbols); a well-formed error code outside the loaded Err package is rejected with E100; added the lexical analysis contract; added grammar rule fixtures (validator check 9). New validation tooling capability: MINOR. |
 | 0.2.0 | 2026-12-15 | MSG-04: corrected every documented Lingua example so it parses under Gram.v1; added the reference parser (tests/gram_reference.py) and validator check 8, which parses every declared example in README.md and docs. New validation tooling capability: MINOR. |
