@@ -1,0 +1,38 @@
+id: Ont.Legal.US.Rules.v1
+rules:
+  - id: legal.jurisdiction-and-venue
+    references:
+      - Ont.Legal.US.v1:forum.forum
+      - Ont.Legal.US.v1:forum.subject-matter-jurisdiction
+      - Ont.Legal.US.v1:forum.personal-jurisdiction
+      - Ont.Legal.US.v1:forum.venue
+    requirement: "Record venue and each applicable basis of jurisdiction as distinct determinations associated with the forum and matter."
+  - id: legal.authority-in-context
+    references:
+      - Ont.Legal.US.v1:forum.forum
+      - Ont.Legal.US.v1:authority.legal-citation
+      - Ont.Legal.US.v1:authority.precedent
+      - Ont.Legal.US.v1:authority.binding-authority
+      - Ont.Legal.US.v1:authority.persuasive-authority
+    requirement: "Associate an assessment of authority with its source, deciding forum, issue, and applicable time. A citation alone does not establish binding effect."
+  - id: legal.proof-context
+    references:
+      - Ont.Legal.US.v1:proof.burden-of-proof
+      - Ont.Legal.US.v1:proof.standard-of-proof
+      - Ont.Legal.US.v1:procedure.civil-claim
+      - Ont.Legal.US.v1:procedure.criminal-charge
+    requirement: "Record any assigned burden and standard of proof for the issue to which each applies. Identify the responsible party when recording a burden."
+  - id: legal.allegation-and-finding
+    references:
+      - Ont.Legal.US.v1:proof.allegation
+      - Ont.Legal.US.v1:proof.finding-of-fact
+      - Ont.Legal.US.v1:outcome.verdict
+      - Ont.Legal.US.v1:outcome.judgment
+    requirement: "Keep allegations distinct from findings and formal dispositions. Attribute each finding or disposition to its decision-maker and proceeding."
+  - id: legal.disposition-scope
+    references:
+      - Ont.Legal.US.v1:outcome.order
+      - Ont.Legal.US.v1:outcome.judgment
+      - Ont.Legal.US.v1:outcome.dismissal
+      - Ont.Legal.US.v1:outcome.remand
+    requirement: "Record the scope of a disposition separately from its type. The disposition type alone does not establish finality or appealability."
