@@ -4,6 +4,7 @@ vc.Lingua repository manifest (Lingua v1 specification package)
 .gemini/settings.json
 .github/copilot-instructions.md
 .github/hooks/lingua.json
+.github/workflows/verify.yml
 .gitignore
 AGENTS.md
 CLAUDE.md
@@ -76,6 +77,8 @@ ontology/software/workflow/v1.yaml
 README.md
 tests/gram_reference.py
 tests/README.md
+tests/test_export_spec.py
 tests/validate_lingua.py
 tools/agent_entry.py
+tools/export_spec.py
 VERSION.md

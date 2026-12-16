@@ -1,0 +1,22 @@
+name: Verify Lingua specification
+on: [push, pull_request, merge_group, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install PyYAML==6.0.3
+      - run: python tests/validate_lingua.py
+      - run: python tests/test_export_spec.py
+      - name: Verify the committed specification export
+        run: |
+          python tools/export_spec.py "$RUNNER_TEMP/day-trading" --ontology Ont.FinancialServices.DayTrading.v1 --profile wire
+          python tools/export_spec.py "$RUNNER_TEMP/day-trading-repeat" --ontology Ont.FinancialServices.DayTrading.v1 --profile wire
+          diff -r "$RUNNER_TEMP/day-trading" "$RUNNER_TEMP/day-trading-repeat"
