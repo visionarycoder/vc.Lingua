@@ -1,0 +1,67 @@
+id: Lex.FinancialServices.Trading.Human.v1
+base: Lex.Human.v1
+language: Lingua.v1
+ontology: Ont.FinancialServices.Trading.v1
+profile: human
+status: draft
+mappings:
+- concept: execution.fill
+  token: Fill
+- concept: execution.cumulative-filled-quantity
+  token: CumulativeFilledQuantity
+- concept: execution.remaining-order-quantity
+  token: RemainingOrderQuantity
+- concept: market.instrument
+  token: Instrument
+- concept: market.venue
+  token: TradingVenue
+- concept: market.session
+  token: TradingSession
+- concept: market.trading-calendar
+  token: TradingCalendar
+- concept: market.quote
+  token: Quote
+- concept: market.bid
+  token: Bid
+- concept: market.offer
+  token: Offer
+- concept: market.trade
+  token: MarketTrade
+- concept: market.trading-halt
+  token: TradingHalt
+- concept: order.order
+  token: Order
+- concept: order.side
+  token: OrderSide
+- concept: order.type
+  token: OrderType
+- concept: order.time-in-force
+  token: TimeInForce
+- concept: order.limit-price
+  token: LimitPrice
+- concept: order.event
+  token: OrderEvent
+- concept: order.state
+  token: OrderState
+- concept: order.cancellation
+  token: OrderCancellation
+- concept: order.rejection
+  token: OrderRejection
+- concept: position.position
+  token: Position
+- concept: position.position-change
+  token: PositionChange
+- concept: position.exposure
+  token: Exposure
+- concept: position.realized-pnl
+  token: RealizedPnl
+- concept: position.unrealized-pnl
+  token: UnrealizedPnl
+- concept: trading.account
+  token: TradingAccount
+- concept: trading.risk-check
+  token: TradingRiskCheck
+- concept: trading.limit
+  token: TradingLimit
+- concept: trading.restriction
+  token: TradingRestriction

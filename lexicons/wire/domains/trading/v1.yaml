@@ -1,0 +1,67 @@
+id: Lex.FinancialServices.Trading.Wire.v1
+base: Lex.Wire.v1
+language: Lingua.v1
+ontology: Ont.FinancialServices.Trading.v1
+profile: wire
+status: draft
+mappings:
+- concept: execution.fill
+  token: efi
+- concept: execution.cumulative-filled-quantity
+  token: cu
+- concept: execution.remaining-order-quantity
+  token: ere
+- concept: market.instrument
+  token: ins
+- concept: market.venue
+  token: mtr
+- concept: market.session
+  token: tra
+- concept: market.trading-calendar
+  token: trad
+- concept: market.quote
+  token: mqu
+- concept: market.bid
+  token: bi
+- concept: market.offer
+  token: of
+- concept: market.trade
+  token: mma
+- concept: market.trading-halt
+  token: mtra
+- concept: order.order
+  token: or
+- concept: order.side
+  token: oor
+- concept: order.type
+  token: ord
+- concept: order.time-in-force
+  token: ti
+- concept: order.limit-price
+  token: oli
+- concept: order.event
+  token: orde
+- concept: order.state
+  token: oe
+- concept: order.cancellation
+  token: oord
+- concept: order.rejection
+  token: aa
+- concept: position.position
+  token: ppo
+- concept: position.position-change
+  token: pos
+- concept: position.exposure
+  token: pex
+- concept: position.realized-pnl
+  token: pre
+- concept: position.unrealized-pnl
+  token: un
+- concept: trading.account
+  token: ttr
+- concept: trading.risk-check
+  token: tk
+- concept: trading.limit
+  token: ttra
+- concept: trading.restriction
+  token: ab

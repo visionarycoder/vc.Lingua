@@ -8,6 +8,7 @@ The structural validator checks:
 
 - Language manifest: the lexicon list, the default lexicon, and the grammar, ontology, and error component references resolve.
 - Industry ontologies: dependencies resolve in registration order, concept IDs and names are unique within each ontology, and each rule reference resolves in its ontology or a declared direct dependency.
+- Industry lexicons: each extension pair covers its ontology, its tokens are unique across the active profile, and the reference parser resolves every new mapping in both directions.
 - Lexicon set: exactly `Lex.Human.v1` and `Lex.Wire.v1` exist.
 - Ontology: concept identifiers and names are unique; no lexicon residue remains in concept definitions.
 - Lexicons: every concept has exactly one mapping per profile; tokens are strings; Human tokens are unique TitleCase terms; Wire tokens are unique lowercase codes of two to four characters and are not YAML boolean words.

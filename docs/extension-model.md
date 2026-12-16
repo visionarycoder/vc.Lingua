@@ -20,3 +20,5 @@ The language manifest registers industry ontology version manifests under <code>
 A rule declares an ID, a requirement, and its concept references. A concept reference has the form <code>&lt;ontology-version-id&gt;:&lt;local-concept-id&gt;</code> and can refer to concepts in the rule's own ontology or a declared direct dependency. These identifiers are used in the specification. Grammar and lexical profiles define how terms are expressed in messages.
 
 [Trading and Day Trading](trading-and-day-trading.md) are the first registered industry ontologies. The Day Trading manifest depends on Trading. The [U.S. Legal ontology](us-legal-ontology.md) registers independently.
+
+Register an ontology's Human and Wire mappings together under `domainLexicons` in the language manifest. Each file declares its base profile and ontology version, then maps each local concept ID to one token. The validator checks token uniqueness across all mappings loaded into a profile. See [Representation profiles](representation-profiles.md#industry-vocabularies).

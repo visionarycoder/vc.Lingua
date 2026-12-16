@@ -12,6 +12,16 @@ domainOntologies:
   - ontology/financial-services/trading/versions/v1.yaml
   - ontology/financial-services/day-trading/versions/v1.yaml
   - ontology/legal/us/versions/v1.yaml
+domainLexicons:
+  Ont.FinancialServices.Trading.v1:
+    human: lexicons/human/domains/trading/v1.yaml
+    wire: lexicons/wire/domains/trading/v1.yaml
+  Ont.FinancialServices.DayTrading.v1:
+    human: lexicons/human/domains/day-trading/v1.yaml
+    wire: lexicons/wire/domains/day-trading/v1.yaml
+  Ont.Legal.US.v1:
+    human: lexicons/human/domains/us/v1.yaml
+    wire: lexicons/wire/domains/us/v1.yaml
 errors: Err.v1
 lexicons:
   - Lex.Human.v1

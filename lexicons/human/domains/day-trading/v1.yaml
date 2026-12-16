@@ -1,0 +1,21 @@
+id: Lex.FinancialServices.DayTrading.Human.v1
+base: Lex.Human.v1
+language: Lingua.v1
+ontology: Ont.FinancialServices.DayTrading.v1
+profile: human
+status: draft
+mappings:
+- concept: intraday.trading-day
+  token: TradingDay
+- concept: intraday.day-trading-policy
+  token: DayTradingPolicy
+- concept: intraday.fill-allocation
+  token: IntradayFillAllocation
+- concept: intraday.same-day-round-trip
+  token: SameDayRoundTrip
+- concept: intraday.exposure-cutoff
+  token: IntradayExposureCutoff
+- concept: intraday.cutoff-exposure
+  token: IntradayCutoffExposure
+- concept: intraday.cutoff-assessment
+  token: IntradayCutoffAssessment

@@ -1,0 +1,21 @@
+id: Lex.FinancialServices.DayTrading.Wire.v1
+base: Lex.Wire.v1
+language: Lingua.v1
+ontology: Ont.FinancialServices.DayTrading.v1
+profile: wire
+status: draft
+mappings:
+- concept: intraday.trading-day
+  token: itr
+- concept: intraday.day-trading-policy
+  token: ida
+- concept: intraday.fill-allocation
+  token: intr
+- concept: intraday.same-day-round-trip
+  token: isa
+- concept: intraday.exposure-cutoff
+  token: if
+- concept: intraday.cutoff-exposure
+  token: ie
+- concept: intraday.cutoff-assessment
+  token: it

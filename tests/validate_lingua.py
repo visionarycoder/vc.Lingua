@@ -73,36 +73,44 @@ check(not dup_names, f"duplicate concept names: {dup_names}")
 concept_set = set(ids)
 
 # 4. Lexicons
-def check_lexicon(dirname, lex_id, profile, token_ok):
-    lex = load(f"lexicons/{dirname}/v1.yaml")
-    check(lex.get("id") == lex_id, f"{dirname}: id is {lex.get('id')}")
-    check(lex.get("profile") == profile, f"{dirname}: profile is {lex.get('profile')}")
-    check(lex.get("language") == "Lingua.v1", f"{dirname}: language mismatch")
-    check(lex.get("ontology") == "Ont.Software.v1", f"{dirname}: ontology mismatch")
+def check_lexicon(path, lex_id, profile, ontology, expected_concepts):
+    lex = load(path)
+    check(lex.get("id") == lex_id, f"{path}: id is {lex.get('id')}")
+    check(lex.get("profile") == profile, f"{path}: profile is {lex.get('profile')}")
+    check(lex.get("language") == "Lingua.v1", f"{path}: language mismatch")
+    check(lex.get("ontology") == ontology, f"{path}: ontology mismatch")
     mappings = lex.get("mappings", [])
     tokens = [m["token"] for m in mappings]
     check(all(isinstance(t, str) for t in tokens),
-          f"{dirname}: a token is not a string (YAML coercion)")
+          f"{path}: a token is not a string (YAML coercion)")
     mapped = [m["concept"] for m in mappings]
-    check(len(mapped) == len(concept_set),
-          f"{dirname}: {len(mapped)} mappings for {len(concept_set)} concepts")
-    check(set(mapped) == concept_set, f"{dirname}: mapping and ontology concept sets differ")
+    check(len(mapped) == len(expected_concepts),
+          f"{path}: {len(mapped)} mappings for {len(expected_concepts)} concepts")
+    check(set(mapped) == expected_concepts, f"{path}: mapping and ontology concept sets differ")
     dups = [t for t, c in Counter(tokens).items() if c > 1]
-    check(not dups, f"{dirname}: duplicate tokens {dups}")
+    check(not dups, f"{path}: duplicate tokens {dups}")
     for t in tokens:
-        check(token_ok(str(t)), f"{dirname}: token shape violation {t!r}")
+        check(token_allowed(profile, str(t)), f"{path}: token shape violation {t!r}")
     return lex
 
 
-check_lexicon("human", "Lex.Human.v1", "human",
-              lambda t: bool(re.fullmatch(r"[A-Z][A-Za-z]+", t)))
-wire = check_lexicon("wire", "Lex.Wire.v1", "wire",
-                     lambda t: bool(re.fullmatch(r"[a-z][a-z0-9]{1,3}", t)))
-for m in wire["mappings"]:
-    t = str(m["token"])
-    check(t not in RESERVED_WIRE, f"wire: reserved YAML boolean word {t!r}")
-    check(not re.fullmatch(r"v\d[a-z0-9]*", t),
-          f"wire: token {t!r} collides with the VERSION-REF shape")
+TOKEN_PATTERNS = {"human": r"[A-Z][A-Za-z]+", "wire": r"[a-z][a-z0-9]{1,3}"}
+
+
+def token_allowed(profile, token):
+    if not re.fullmatch(TOKEN_PATTERNS[profile], token):
+        return False
+    return profile != "wire" or (
+        token not in RESERVED_WIRE and not re.fullmatch(r"v\d[a-z0-9]*", token)
+    )
+
+
+base_lexicons = {}
+for profile in TOKEN_PATTERNS:
+    base_lexicons[profile] = check_lexicon(
+        f"lexicons/{profile}/v1.yaml", f"Lex.{profile.title()}.v1", profile,
+        man["ontology"], concept_set
+    )
 
 # 4b. Component status coherence (docs/versioning.md: component status)
 STATUS_VALUES = {"draft", "frozen"}
@@ -169,6 +177,37 @@ for manifest_path in man.get("domainOntologies", []):
                       and local_id in domain_concepts.get(owner, set()),
                       f"{ontology}:{rule['id']}: unresolved or undeclared reference {reference}")
 
+# 4d. Industry lexicons extend both baseline profiles without shadowing any symbol.
+domain_lexicons = man.get("domainLexicons", {})
+all_tokens = {
+    profile: {mapping["token"] for mapping in lexicon["mappings"]}
+    for profile, lexicon in base_lexicons.items()
+}
+domain_tokens = {"human": {}, "wire": {}}
+lexicon_ids = set(man["lexicons"])
+for ontology, paths in domain_lexicons.items():
+    check(ontology in domain_concepts, f"{ontology}: lexicons require a registered ontology")
+    check(set(paths) == set(base_lexicons), f"{ontology}: provide Human and Wire together")
+    if ontology not in domain_concepts:
+        continue
+    for profile in base_lexicons:
+        if profile not in paths:
+            continue
+        path = paths[profile]
+        lex = check_lexicon(
+            path, f"Lex.{ontology.removeprefix('Ont.').removesuffix('.v1')}.{profile.title()}.v1",
+            profile, ontology, domain_concepts[ontology]
+        )
+        check(lex.get("id") not in lexicon_ids, f"{path}: duplicate lexicon ID")
+        lexicon_ids.add(lex.get("id"))
+        check(lex.get("base") == base_lexicons[profile]["id"], f"{path}: base profile mismatch")
+        check(lex.get("status") == manifest_status, f"{path}: invalid profile component status")
+        for mapping in lex["mappings"]:
+            token = mapping["token"]
+            check(token not in all_tokens[profile], f"{path}: token already allocated {token!r}")
+            all_tokens[profile].add(token)
+            domain_tokens[profile][f"{ontology}:{mapping['concept']}"] = token
+
 # 5. Grammar terminals
 ebnf = open("grammar/versions/v1.ebnf", encoding="utf-8").read()
 ebnf_code = re.sub(r"\(\*.*?\*\)", " ", ebnf, flags=re.S)
@@ -223,7 +262,23 @@ EXAMPLE_MARKER = re.compile(
     r"RELATION-DECLARATION|STATE-DECLARATION|TASK-DEFINITION|DECLARATION|"
     r"OPERATION-EXPRESSION)\):\s*$", re.IGNORECASE)
 ILLUSTRATION_MARKER = re.compile(r"^Illustration:\s*$")
+if errors:
+    for error in errors:
+        print(f"FAIL: {error}")
+    sys.exit(1)
+
 profiles = gram_reference.load_profiles()
+for name, profile in profiles.items():
+    for concept, token in domain_tokens[name].items():
+        _, parse_errors = gram_reference.parse_message(
+            f"Lingua.v1 @reader<<writer#domain-check:Decl {token}#example -> "
+            + profile.concept2tok["state.complete"],
+            profile,
+        )
+        check(not parse_errors and profile.concept_of(token) == concept
+              and profile.concept2tok.get(concept) == token,
+              f"{name}: {token!r} did not parse and resolve to {concept}")
+
 for path in ["README.md"] + sorted(glob.glob("docs/*.md")):
     lines = open(path, encoding="utf-8").read().splitlines()
     pending = None  # None | ("example", profile, kind) | ("illustration", None, None)
