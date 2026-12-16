@@ -1,0 +1,7 @@
+domain: position
+concepts:
+  - { id: position.position, name: Position, description: "A Position is the net holding or obligation in an Instrument within a TradingAccount at a specified time." }
+  - { id: position.position-change, name: PositionChange, description: "A PositionChange records a change in the quantity or direction of a Position." }
+  - { id: position.exposure, name: Exposure, description: "An Exposure quantifies a TradingAccount's sensitivity to a specified market instrument, factor, or group under a stated measure." }
+  - { id: position.realized-pnl, name: RealizedPnl, description: "A RealizedPnl measures recognized trading gains or losses for closed quantities under a specified accounting method." }
+  - { id: position.unrealized-pnl, name: UnrealizedPnl, description: "An UnrealizedPnl measures gains or losses on open quantities using a specified valuation time, price, and accounting method." }

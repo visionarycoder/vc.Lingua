@@ -1,0 +1,5 @@
+domain: execution
+concepts:
+  - { id: execution.fill, name: Fill, description: "A Fill records an execution against a specific Order with an executed quantity, price, and execution time." }
+  - { id: execution.cumulative-filled-quantity, name: CumulativeFilledQuantity, description: "A CumulativeFilledQuantity is the total effective executed quantity for an Order at a point in time." }
+  - { id: execution.remaining-order-quantity, name: RemainingOrderQuantity, description: "A RemainingOrderQuantity is the amount of an Order still eligible for execution, accounting for effective fills and lifecycle events." }

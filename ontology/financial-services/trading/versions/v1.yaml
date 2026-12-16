@@ -1,0 +1,6 @@
+id: Ont.FinancialServices.Trading.v1
+status: draft
+scope: Shared financial-market trading concepts for instruments, markets, orders, execution, and positions
+dependencies: []
+concepts: ../concepts
+rules: ../rules/v1.yaml

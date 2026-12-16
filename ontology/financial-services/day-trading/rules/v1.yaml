@@ -1,0 +1,32 @@
+id: Ont.FinancialServices.DayTrading.Rules.v1
+rules:
+  - id: intraday.trading-day-calendar
+    references:
+      - Ont.FinancialServices.DayTrading.v1:intraday.trading-day
+      - Ont.FinancialServices.DayTrading.v1:intraday.day-trading-policy
+      - Ont.FinancialServices.Trading.v1:market.session
+    requirement: A policy identifies the calendar and time zone used to resolve trading-day boundaries. Session membership and trading-day membership are separate facts.
+  - id: intraday.allocation-matching
+    references:
+      - Ont.FinancialServices.DayTrading.v1:intraday.fill-allocation
+      - Ont.FinancialServices.DayTrading.v1:intraday.day-trading-policy
+      - Ont.FinancialServices.Trading.v1:execution.fill
+      - Ont.FinancialServices.Trading.v1:trading.account
+      - Ont.FinancialServices.Trading.v1:market.instrument
+    requirement: An allocation matches opposing fill quantities for one account and instrument under one policy. The closing fill follows the entry fill according to the applicable execution ordering. Under that policy the total quantity allocated from a fill across its opening and closing roles cannot exceed its executed quantity.
+  - id: intraday.same-day-membership
+    references:
+      - Ont.FinancialServices.DayTrading.v1:intraday.same-day-round-trip
+      - Ont.FinancialServices.DayTrading.v1:intraday.trading-day
+      - Ont.FinancialServices.DayTrading.v1:intraday.fill-allocation
+      - Ont.FinancialServices.Trading.v1:execution.fill
+    requirement: A round trip contains one or more allocations for one account and instrument under one policy. Every entry and closing execution time falls within the same trading-day interval, from the start inclusive to the end exclusive. A round trip can close a subset of an opening fill and coexist with residual exposure.
+  - id: intraday.cutoff-assessment-scope
+    references:
+      - Ont.FinancialServices.DayTrading.v1:intraday.day-trading-policy
+      - Ont.FinancialServices.DayTrading.v1:intraday.exposure-cutoff
+      - Ont.FinancialServices.DayTrading.v1:intraday.cutoff-exposure
+      - Ont.FinancialServices.DayTrading.v1:intraday.cutoff-assessment
+      - Ont.FinancialServices.Trading.v1:position.position
+      - Ont.FinancialServices.Trading.v1:position.exposure
+    requirement: A cutoff assessment uses the policy criteria and exposure observed at the identified cutoff. Missing exposure evidence leaves the assessment undetermined. Any requirement to carry zero exposure comes from the policy.
