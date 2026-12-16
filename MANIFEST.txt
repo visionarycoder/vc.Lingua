@@ -2,6 +2,8 @@ vc.Lingua repository manifest (Lingua v1 specification package)
 .claude/settings.json
 .codex/hooks.json
 .gemini/settings.json
+.github/copilot-instructions.md
+.github/hooks/lingua.json
 .gitignore
 AGENTS.md
 CLAUDE.md

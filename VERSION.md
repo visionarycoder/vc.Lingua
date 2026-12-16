@@ -4,13 +4,13 @@ description: "Version and change history of the vc.Lingua specification package.
 document-type: "reference"
 repository: "vc.Lingua"
 language: "Standard Technical English"
-version: "0.9.0"
+version: "0.10.0"
 updated: "2026-12-15"
 ---
 
 # VERSION
 
-0.9.0
+0.10.0
 
 This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software, financial-services, and U.S. legal ontologies, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
 
@@ -27,6 +27,7 @@ This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.10.0 | 2026-12-15 | Added GitHub Copilot repository instructions and a read-only startup hook. |
 | 0.9.0 | 2026-12-15 | Added canonical agent consumption instructions and read-only startup hooks. |
 | 0.8.2 | 2026-12-15 | Updated the repository guide, domain documentation, examples, and validation scope to match the current specification. |
 | 0.8.1 | 2026-12-15 | Moved industry lexicons into their ontology packages and updated the manifest paths. |
