@@ -20,7 +20,7 @@ Example (Wire message):
 
 ## Industry vocabularies
 
-The language manifest registers a Human and Wire mapping file for each supported industry ontology under `domainLexicons`. The reference parser loads the registered mappings together with the baseline Software mappings for the selected profile. Tokens are unique within the resulting profile, so a message can reference Software and industry concepts under the same grammar.
+The language manifest registers a Human and Wire mapping file for each supported industry ontology under `domainLexicons`. The industry mapping files live alongside the concepts and rules in each ontology package. The reference parser loads those files together with the baseline Software mappings for the selected profile. Tokens are unique within the resulting profile, so a message can reference Software and industry concepts under the same grammar.
 
 Each industry mapping resolves to the ontology version ID and the local concept ID. For example, Human token Order and Wire token or resolve to `Ont.FinancialServices.Trading.v1:order.order`. The Software identifiers and tokens retain their original form.
 

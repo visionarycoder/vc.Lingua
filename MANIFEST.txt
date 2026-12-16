@@ -18,17 +18,13 @@ docs/writing-standard.md
 errors/versions/v1.yaml
 grammar/versions/v1.ebnf
 language/versions/v1.yaml
-lexicons/human/domains/day-trading/v1.yaml
-lexicons/human/domains/trading/v1.yaml
-lexicons/human/domains/us/v1.yaml
 lexicons/human/v1.yaml
-lexicons/wire/domains/day-trading/v1.yaml
-lexicons/wire/domains/trading/v1.yaml
-lexicons/wire/domains/us/v1.yaml
 lexicons/wire/v1.yaml
 LICENSE
 MANIFEST.txt
 ontology/financial-services/day-trading/concepts/intraday.yaml
+ontology/financial-services/day-trading/lexicons/human/v1.yaml
+ontology/financial-services/day-trading/lexicons/wire/v1.yaml
 ontology/financial-services/day-trading/rules/v1.yaml
 ontology/financial-services/day-trading/versions/v1.yaml
 ontology/financial-services/trading/concepts/execution.yaml
@@ -36,6 +32,8 @@ ontology/financial-services/trading/concepts/market.yaml
 ontology/financial-services/trading/concepts/order.yaml
 ontology/financial-services/trading/concepts/position.yaml
 ontology/financial-services/trading/concepts/trading.yaml
+ontology/financial-services/trading/lexicons/human/v1.yaml
+ontology/financial-services/trading/lexicons/wire/v1.yaml
 ontology/financial-services/trading/rules/v1.yaml
 ontology/financial-services/trading/versions/v1.yaml
 ontology/legal/us/concepts/authority.yaml
@@ -44,6 +42,8 @@ ontology/legal/us/concepts/outcome.yaml
 ontology/legal/us/concepts/participant.yaml
 ontology/legal/us/concepts/procedure.yaml
 ontology/legal/us/concepts/proof.yaml
+ontology/legal/us/lexicons/human/v1.yaml
+ontology/legal/us/lexicons/wire/v1.yaml
 ontology/legal/us/rules/v1.yaml
 ontology/legal/us/versions/v1.yaml
 ontology/software/concepts/actions.yaml
