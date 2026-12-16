@@ -1,7 +1,14 @@
+---
+title: "Introduction"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Introduction
 
-Lingua supports deterministic communication between agents that design, build, test, integrate, deliver, operate, modernize, and govern enterprise applications.
+Lingua gives agents a shared way to exchange requests, facts, state changes, and references. The versioned grammar defines how to read the message. The selected lexical profile maps the words or codes in the message to ontology concepts.
 
-Lingua is not a programming language. Lingua is not a workflow engine. Lingua is not an authorization system.
+The Software ontology covers application engineering and provides the shared work and workflow vocabulary. Trading, Day Trading, and U.S. Legal add independent domain concepts. Day Trading imports Trading. A message can reference more than one ontology using a single profile. [Language guide](language-guide.md) · [Representation profiles](representation-profiles.md)
 
-Lingua communicates engineering facts and requested work. A runtime performs routing and scheduling. Governance systems decide authorization and approval policy.
+The reference parser reads the grammar and resolves tokens and concepts. A consuming runtime routes and schedules work, resolves artifact instances, and applies workflow rules. External governance systems supply authorization and approval policy. [Semantic validation](semantic-validation.md)

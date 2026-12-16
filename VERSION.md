@@ -4,13 +4,13 @@ description: "Version and change history of the vc.Lingua specification package.
 document-type: "reference"
 repository: "vc.Lingua"
 language: "Standard Technical English"
-version: "0.8.1"
+version: "0.8.2"
 updated: "2026-12-15"
 ---
 
 # VERSION
 
-0.8.1
+0.8.2
 
 This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software, financial-services, and U.S. legal ontologies, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
 
@@ -20,13 +20,14 @@ This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic
 - **MAJOR** – a change to the language contract that breaks existing consumers, such as changing the meaning of a published semantic identifier or token.
 - **MINOR** – new concepts, a new lexicon, new grammar productions, or new validation tooling capability.
 - **PATCH** – corrections, clarifications, and link or formatting fixes.
-- The language artifacts (`Lingua.v1`, `Gram.v1`, `Ont.Software.v1`, `Lex.Human.v1`, `Lex.Wire.v1`, `Err.v1`) evolve independently of the repository version. See [docs/versioning.md](docs/versioning.md).
+- The language, grammar, ontology, lexicon, and error components evolve independently of the repository version. The [language manifest](language/versions/v1.yaml) identifies the active components and registered industry packages. See [docs/versioning.md](docs/versioning.md).
 - When the version changes, update this file and the `updated` date of every changed document.
 
 ## Change history
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.8.2 | 2026-12-15 | Updated the repository guide, domain documentation, examples, and validation scope to match the current specification. |
 | 0.8.1 | 2026-12-15 | Moved industry lexicons into their ontology packages and updated the manifest paths. |
 | 0.8.0 | 2026-12-15 | Added Human and Wire lexicon support for Trading, Day Trading, and U.S. Legal. |
 | 0.7.0 | 2026-12-15 | Added the U.S. Legal ontology for authority, jurisdiction, proceedings, proof, and outcomes. |

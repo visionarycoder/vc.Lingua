@@ -1,6 +1,13 @@
+---
+title: "Lingua language guide"
+document-type: reference
+repository: vc.Lingua
+updated: "2026-12-15"
+---
+
 # Lingua language guide
 
-Lingua is a structured symbolic language for software-development agents.
+Lingua is a structured symbolic language for exchanging engineering and industry facts and requests between agents.
 
 ## Separation of concerns
 
@@ -15,4 +22,10 @@ Example (Wire message):
 
     Lingua.v1 @validator<<scribe#m42:Req va sp#auth [fr=".NET",cla="C#"] -> sco
 
-The same semantic message can use another Lex profile. Translation always resolves through the ontology semantic identifier.
+The Human form uses the same grammar and semantic identifiers.
+
+Example (Human message):
+
+    Lingua.v1 @validator<<scribe#m42:Req Validate Specification#auth [Framework=".NET",Language="C#"] -> Complete
+
+Use the [language manifest](../language/versions/v1.yaml) to find the baseline lexicons and the registered industry mappings. A message can combine Software action and state terms with an industry reference. [Representation profiles](representation-profiles.md#industry-vocabularies)
