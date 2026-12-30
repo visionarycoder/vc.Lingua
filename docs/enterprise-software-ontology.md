@@ -40,6 +40,8 @@ This graph connects a BusinessRequirement to implementation and testing.
 
 ## Code reuse and duplicate review
 
+Use the [code reuse protocol](code-reuse-protocol.md) and [action contracts](code-reuse-actions.md) for message exchange.
+
 The core [reuse vocabulary](../ontology/software/concepts/reuse.yaml) describes proposed behavior, source occurrences, search evidence, reservations and decisions. The [actions](../ontology/software/concepts/actions.yaml) express requests and reports. Both use the existing Software profiles.
 
 Before a method exists, an agent can register an ImplementationIntent and search by IntentEmbedding. A CapabilityReservation identifies who may pursue the behavior. It does not authorize a source write. After drafting, the agent can compare a SourceEmbedding and the observed intent with existing work. A SimilarityScore supplies evidence. An independent reviewer can record a FalsePositive when equal syntax serves different business rules.

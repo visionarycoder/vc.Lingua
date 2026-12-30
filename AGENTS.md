@@ -3,7 +3,7 @@ title: vc.Lingua agent instructions
 description: Entry point for agents consuming or maintaining the Lingua specification.
 document-type: index
 repository: vc.Lingua
-updated: "2026-12-15"
+updated: "2026-12-29"
 ---
 
 # Agent instructions
@@ -14,6 +14,7 @@ updated: "2026-12-15"
 - For an agent-to-agent message, use [Wire](docs/representation-profiles.md#wire). Use [Human](docs/representation-profiles.md#human) to show structured Lingua to people. Keep human-facing logs and explanations in plain language.
 - Resolve concepts from the registered ontology and tokens from the matching profile. Use the [grammar](grammar/versions/v1.ebnf) and [error catalog](errors/versions/v1.yaml). Choose an existing mapping by meaning. Preserve its identifier and token.
 - Treat the adopted specification as read-only during consumption. Reference tooling checks syntax and concept resolution. The consuming runtime resolves artifact instances and enforces policy.
+- For code reuse, load the [protocol](docs/code-reuse-protocol.md), [action contracts](docs/code-reuse-actions.md) and [harness criteria](docs/code-reuse-conformance.md) at the adopted revision. Check the host binding before a request. Only the host can grant a write.
 
 ## Locate the right material
 

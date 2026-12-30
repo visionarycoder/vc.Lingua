@@ -1,0 +1,130 @@
+id: CodeReuse.v1
+language: Lingua.v1
+ontology: Ont.Software.v1
+errors: Err.v1
+rules: ../../../docs/code-reuse-protocol.md
+conformance: ../../../docs/code-reuse-conformance.md
+requestPrefix: [ctx]
+reportPrefix: [reply, ctx, receipt, outcome]
+attributeType: quoted-id
+enum:
+  reason: [cancel, complete, superseded]
+actions:
+  - id: CR-01
+    action: action.register-intent
+    subject: reuse.implementation-intent
+    role: Behavior owner
+    request: [contract, scope]
+    precondition: "An authorized work item covers one immutable behavior description and scope."
+    reports:
+      - {outcome: recorded, state: Complete, fields: [registration]}
+    effect: "Store the registration and intent embedding reference. Permit discovery only."
+    reject: {condition: "The behavioral contract exists but the work item has not adopted it.", code: E503}
+  - id: CR-02
+    action: action.search-intent
+    subject: reuse.implementation-intent
+    role: Behavior owner
+    request: [registration, generation]
+    precondition: "The registration is current. The requested generation has complete coverage."
+    reports:
+      - {outcome: clear, state: Complete, fields: [search]}
+      - {outcome: review, state: Blocked, fields: [search, hold]}
+      - {outcome: conflict, state: Blocked, fields: [search, hold]}
+    effect: "Record the ordered candidate set and search evidence. No unresolved candidate or competing claim remains."
+    reject: {condition: "The requested generation has incomplete coverage.", code: E503}
+  - id: CR-03
+    action: action.reserve-capability
+    subject: reuse.implementation-intent
+    role: Behavior owner
+    request: [search, scope]
+    precondition: "A current clear search covers this behavior and requested scope."
+    reports:
+      - {outcome: reserved, state: Complete, fields: [reservation, lease]}
+      - {outcome: conflict, state: Blocked, fields: [conflict, hold]}
+      - {outcome: review, state: Blocked, fields: [search, hold]}
+    effect: "Atomically recheck candidates and claims. Record one active reservation with a bounded lease."
+    reject: {condition: "The search belongs to a superseded generation.", code: E503}
+  - id: CR-04
+    action: action.release-reservation
+    subject: reuse.capability-reservation
+    role: Reservation holder
+    request: [lease, reason]
+    precondition: "The authenticated holder owns the active lease. No write is in flight."
+    reports:
+      - {outcome: released, state: Complete, fields: [release]}
+    effect: "End the reservation and invalidate its unused grants. Preserve findings and source evidence."
+    reject: {condition: "The lease has already expired when a new release request arrives.", code: E501}
+  - id: CR-05
+    action: action.compare-implementation
+    subject: common.change-set
+    role: Reservation holder
+    request: [registration, reservation, lease, generation]
+    precondition: "The proposal is immutable and within a live reservation. The comparison generation is current."
+    reports:
+      - {outcome: clear, state: Complete, fields: [comparison]}
+      - {outcome: review, state: Blocked, fields: [comparison, hold]}
+      - {outcome: drift, state: Blocked, fields: [comparison, hold]}
+    effect: "Record complete intent, source, exact and structural results for the prospective tree. Only the same candidate can seek a grant."
+    reject: {condition: "The active lease belongs to a different agent.", code: E701}
+  - id: CR-06
+    action: action.report-duplicate
+    subject: reuse.duplicate-finding
+    role: Authorized reporter
+    request: [evidence, scope]
+    precondition: "A staged finding names a suspected duplicate and evidence for the affected scope."
+    reports:
+      - {outcome: reported, state: Complete, fields: [hold]}
+    effect: "Open the finding and create or link its hold. Preserve the evidence and notify the responsible reviewer."
+    reject: {condition: "The evidence reference cannot be resolved.", code: E400}
+  - id: CR-07
+    action: action.resolve-duplicate
+    subject: reuse.duplicate-finding
+    role: Independent decision owner
+    request: [disposition, approval]
+    precondition: "The finding is open. The independent reviewer provides the required current authority and rationale."
+    reports:
+      - {outcome: decided, state: Complete, fields: [disposition]}
+    effect: "Record the disposition. Keep affected work on hold until its conditions and fresh checks pass."
+    reject: {condition: "A contributor attempts to adjudicate the same finding.", code: E701}
+  - id: CR-08
+    action: action.authorize-write
+    subject: common.change-set
+    role: Reservation holder
+    request: [comparison, reservation, lease, generation]
+    precondition: "The exact proposal passed comparison. Its lease, baseline, policy and generation remain current. All required approvals exist."
+    reports:
+      - {outcome: granted, state: Complete, fields: [decision, grant]}
+      - {outcome: held, state: Blocked, fields: [decision, hold]}
+    effect: "Issue one single-use grant for the verified bytes. No source change occurs during this action."
+    reject: {condition: "A required approval is missing.", code: E702}
+  - id: CR-09
+    action: action.index-implementation
+    subject: reuse.source-occurrence
+    role: Index maintainer
+    request: [event, checkpoint, generation]
+    precondition: "The event identifies verified source in an authorized snapshot. The staging generation and contiguous checkpoint belong to this maintainer."
+    reports:
+      - {outcome: staged, state: Complete, fields: [entrySet, checkpoint]}
+    effect: "Stage the complete occurrence record and both vector sets. Advance the checkpoint with the staged records."
+    reject: {condition: "The event skips the next required journal sequence.", code: E503}
+  - id: CR-10
+    action: action.reconcile-index
+    subject: reuse.index-generation
+    role: Independent reconciler
+    request: [inventory, checkpoint]
+    precondition: "The staging snapshot and independent source inventory share a watermark. The verifier did not maintain this generation."
+    reports:
+      - {outcome: verified, state: Complete, fields: [reconciliation, readiness]}
+      - {outcome: diverged, state: Blocked, fields: [reconciliation, hold]}
+    effect: "Record matching coverage and readiness evidence. Only the protected host can activate the generation."
+    reject: {condition: "The maintainer attempts to certify its own generation.", code: E701}
+  - id: CR-11
+    action: action.invalidate-index-entry
+    subject: reuse.index-entry
+    role: Index maintainer
+    request: [event, generation, checkpoint]
+    precondition: "The live entry belongs to the specified generation. A verified change event supersedes its occurrence."
+    reports:
+      - {outcome: withdrawn, state: Complete, fields: [invalidation, checkpoint]}
+    effect: "Exclude obsolete representations from live use, invalidate dependent decisions and advance the event checkpoint. Keep the historical record."
+    reject: {condition: "The entry belongs to another suite outside the granted scope.", code: E703}

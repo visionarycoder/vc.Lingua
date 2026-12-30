@@ -4,13 +4,13 @@ description: "Version and change history of the vc.Lingua specification package.
 document-type: "reference"
 repository: "vc.Lingua"
 language: "Standard Technical English"
-version: "0.11.0"
+version: "0.12.0"
 updated: "2026-12-29"
 ---
 
 # VERSION
 
-0.11.0
+0.12.0
 
 This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic communication language specification package, including the software, financial-services, and U.S. legal ontologies, the grammar, and the Human and Wire lexicons. It is the value shown in the [README](README.md).
 
@@ -27,6 +27,7 @@ This is the version of the **vc.Lingua** repository: the Lingua v1 deterministic
 
 | Version | Date | Summary |
 |---------|------|---------|
+| 0.12.0 | 2026-12-29 | Defined eleven code reuse communication contracts, paired Human and Wire examples, and cross-harness conformance criteria for Codex, Hermes Agent, GitHub Copilot, Claude Code and OpenCode. |
 | 0.11.0 | 2026-12-29 | Added 35 core Software concepts and 11 actions for code reuse, duplicate review and index maintenance with Human and Wire mappings. |
 | 0.10.0 | 2026-12-15 | Added GitHub Copilot repository instructions and a read-only startup hook. |
 | 0.9.0 | 2026-12-15 | Added canonical agent consumption instructions and read-only startup hooks. |

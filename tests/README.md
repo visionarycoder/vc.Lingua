@@ -2,7 +2,7 @@
 title: "Specification tests"
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+updated: "2026-12-29"
 ---
 
 # Specification tests
@@ -22,6 +22,16 @@ The validator checks the following parts of the package.
 | Lexicons | One Human and one Wire mapping per supported concept. Tokens are unique across the baseline and registered industry mappings in each profile. |
 | Grammar and examples | Terminal definitions, declared examples in the root README and docs, and positive and negative grammar fixtures. |
 | Industry message support | Every registered industry term parses in a complete message and resolves to the expected qualified concept in both profiles. |
+
+## Code reuse exchanges
+
+Run the existing message conformance suite with PyYAML installed.
+
+```powershell
+python tests/test_message_conformance.py
+```
+
+The [corpus](message_corpus.json) includes 82 valid code reuse messages and 11 invalid reports. The `cr` cases use the Software vocabulary added in 0.11.0. The [action examples](../docs/code-reuse-actions.md) pair each Wire exchange with its Human rendering. A negative decision can have valid message syntax. The [conformance plan](../docs/code-reuse-conformance.md) requires separate tests of host effects and permissions.
 
 ## Reference parser
 

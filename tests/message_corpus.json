@@ -1,8 +1,501 @@
 {
   "note": "MSG-08 corpus. Positive cases must be accepted; negative cases must be rejected with the recorded top-level Err.v1 code. Provenance records the source of each case. The 22-probe cross-check from the framework messaging gap review is reproduced in tools/lingua_validate/README.md. MSG-02 resolution (vc.Lingua a204820, v0.5.0): the InReview state exists (rev/InReview) and the taskLifecycle table carries InReview, Approved, and Rejected. The former MSG-02 finding cases n11 and n12 are now positive cases p21 and p22. The m4 review-ready workaround (sre/Ready) was replaced by rev/InReview in p10 and p15; p23 keeps sre coverage as the pre-work state.",
-  "specPin": "vc.Lingua@a2048202e7978543052f0b67074a290a15dd743e",
+  "specPin": "vc.Lingua@a552566be891404fc1395118c1f46539aa9f81bd",
+  "previousSpecPin": "vc.Lingua@a2048202e7978543052f0b67074a290a15dd743e",
   "openItems": "MSG-02 resolved 2026-12-15 (vc.Lingua a204820, v0.5.0): review states are now dedicated tokens (rev/InReview, sap/Approved, rej/Rejected) and the taskLifecycle table carries them. Cases p21-p27 cover the review cycle. The dictionary open term 'surface' (vc.Lingua docs/locked-terms.md) is unrelated to MSG-02 and remains open.",
   "positive": [
+    {
+      "id": "cr01-wire-request",
+      "profile": "wire",
+      "provenance": "CR-01 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q01:Req ru36 ru01#i1 {ctx:\"base1\",contract:\"b1\",scope:\"s1\"}"
+    },
+    {
+      "id": "cr01-wire-report",
+      "profile": "wire",
+      "provenance": "CR-01 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p01:Rep ru36 ru01#i1 -> sco {reply:\"q01\",ctx:\"base1\",receipt:\"rc01\",outcome:\"recorded\",registration:\"t1\"}"
+    },
+    {
+      "id": "cr01-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-01 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x01:Nak #q01 E503"
+    },
+    {
+      "id": "cr01-human-request",
+      "profile": "human",
+      "provenance": "CR-01 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q01:Req RegisterIntent ImplementationIntent#i1 {ctx:\"base1\",contract:\"b1\",scope:\"s1\"}"
+    },
+    {
+      "id": "cr01-human-report",
+      "profile": "human",
+      "provenance": "CR-01 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p01:Rep RegisterIntent ImplementationIntent#i1 -> Complete {reply:\"q01\",ctx:\"base1\",receipt:\"rc01\",outcome:\"recorded\",registration:\"t1\"}"
+    },
+    {
+      "id": "cr01-human-nak",
+      "profile": "human",
+      "provenance": "CR-01 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x01:Nak #q01 E503"
+    },
+    {
+      "id": "cr02-wire-request",
+      "profile": "wire",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q02:Req ru37 ru01#i1 {ctx:\"base1\",registration:\"t1\",generation:\"g1\"}"
+    },
+    {
+      "id": "cr02-wire-report",
+      "profile": "wire",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p02:Rep ru37 ru01#i1 -> sco {reply:\"q02\",ctx:\"base1\",receipt:\"rc02\",outcome:\"clear\",search:\"h1\"}"
+    },
+    {
+      "id": "cr02-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x02:Nak #q02 E503"
+    },
+    {
+      "id": "cr02-wire-blocked1",
+      "profile": "wire",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p02b1:Rep ru37 ru01#i1 -> sbl {reply:\"q02\",ctx:\"base1\",receipt:\"rc02b1\",outcome:\"review\",search:\"h2\",hold:\"k1\"}"
+    },
+    {
+      "id": "cr02-wire-blocked2",
+      "profile": "wire",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p02b2:Rep ru37 ru01#i1 -> sbl {reply:\"q02\",ctx:\"base1\",receipt:\"rc02b2\",outcome:\"conflict\",search:\"h3\",hold:\"k2\"}"
+    },
+    {
+      "id": "cr02-human-request",
+      "profile": "human",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q02:Req SearchIntent ImplementationIntent#i1 {ctx:\"base1\",registration:\"t1\",generation:\"g1\"}"
+    },
+    {
+      "id": "cr02-human-report",
+      "profile": "human",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p02:Rep SearchIntent ImplementationIntent#i1 -> Complete {reply:\"q02\",ctx:\"base1\",receipt:\"rc02\",outcome:\"clear\",search:\"h1\"}"
+    },
+    {
+      "id": "cr02-human-nak",
+      "profile": "human",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x02:Nak #q02 E503"
+    },
+    {
+      "id": "cr02-human-blocked1",
+      "profile": "human",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p02b1:Rep SearchIntent ImplementationIntent#i1 -> Blocked {reply:\"q02\",ctx:\"base1\",receipt:\"rc02b1\",outcome:\"review\",search:\"h2\",hold:\"k1\"}"
+    },
+    {
+      "id": "cr02-human-blocked2",
+      "profile": "human",
+      "provenance": "CR-02 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p02b2:Rep SearchIntent ImplementationIntent#i1 -> Blocked {reply:\"q02\",ctx:\"base1\",receipt:\"rc02b2\",outcome:\"conflict\",search:\"h3\",hold:\"k2\"}"
+    },
+    {
+      "id": "cr03-wire-request",
+      "profile": "wire",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q03:Req ru38 ru01#i1 {ctx:\"base1\",search:\"h1\",scope:\"s1\"}"
+    },
+    {
+      "id": "cr03-wire-report",
+      "profile": "wire",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p03:Rep ru38 ru01#i1 -> sco {reply:\"q03\",ctx:\"base1\",receipt:\"rc03\",outcome:\"reserved\",reservation:\"a1\",lease:\"l1\"}"
+    },
+    {
+      "id": "cr03-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x03:Nak #q03 E503"
+    },
+    {
+      "id": "cr03-wire-blocked1",
+      "profile": "wire",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p03b1:Rep ru38 ru01#i1 -> sbl {reply:\"q03\",ctx:\"base1\",receipt:\"rc03b1\",outcome:\"conflict\",conflict:\"x1\",hold:\"k2\"}"
+    },
+    {
+      "id": "cr03-wire-blocked2",
+      "profile": "wire",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p03b2:Rep ru38 ru01#i1 -> sbl {reply:\"q03\",ctx:\"base1\",receipt:\"rc03b2\",outcome:\"review\",search:\"h2\",hold:\"k1\"}"
+    },
+    {
+      "id": "cr03-human-request",
+      "profile": "human",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q03:Req ReserveCapability ImplementationIntent#i1 {ctx:\"base1\",search:\"h1\",scope:\"s1\"}"
+    },
+    {
+      "id": "cr03-human-report",
+      "profile": "human",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p03:Rep ReserveCapability ImplementationIntent#i1 -> Complete {reply:\"q03\",ctx:\"base1\",receipt:\"rc03\",outcome:\"reserved\",reservation:\"a1\",lease:\"l1\"}"
+    },
+    {
+      "id": "cr03-human-nak",
+      "profile": "human",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x03:Nak #q03 E503"
+    },
+    {
+      "id": "cr03-human-blocked1",
+      "profile": "human",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p03b1:Rep ReserveCapability ImplementationIntent#i1 -> Blocked {reply:\"q03\",ctx:\"base1\",receipt:\"rc03b1\",outcome:\"conflict\",conflict:\"x1\",hold:\"k2\"}"
+    },
+    {
+      "id": "cr03-human-blocked2",
+      "profile": "human",
+      "provenance": "CR-03 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p03b2:Rep ReserveCapability ImplementationIntent#i1 -> Blocked {reply:\"q03\",ctx:\"base1\",receipt:\"rc03b2\",outcome:\"review\",search:\"h2\",hold:\"k1\"}"
+    },
+    {
+      "id": "cr04-wire-request",
+      "profile": "wire",
+      "provenance": "CR-04 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q04:Req ru39 ru23#a1 {ctx:\"base1\",lease:\"l1\",reason:\"cancel\"}"
+    },
+    {
+      "id": "cr04-wire-report",
+      "profile": "wire",
+      "provenance": "CR-04 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p04:Rep ru39 ru23#a1 -> sco {reply:\"q04\",ctx:\"base1\",receipt:\"rc04\",outcome:\"released\",release:\"z1\"}"
+    },
+    {
+      "id": "cr04-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-04 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x04:Nak #q04 E501"
+    },
+    {
+      "id": "cr04-human-request",
+      "profile": "human",
+      "provenance": "CR-04 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q04:Req ReleaseReservation CapabilityReservation#a1 {ctx:\"base1\",lease:\"l1\",reason:\"cancel\"}"
+    },
+    {
+      "id": "cr04-human-report",
+      "profile": "human",
+      "provenance": "CR-04 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p04:Rep ReleaseReservation CapabilityReservation#a1 -> Complete {reply:\"q04\",ctx:\"base1\",receipt:\"rc04\",outcome:\"released\",release:\"z1\"}"
+    },
+    {
+      "id": "cr04-human-nak",
+      "profile": "human",
+      "provenance": "CR-04 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x04:Nak #q04 E501"
+    },
+    {
+      "id": "cr05-wire-request",
+      "profile": "wire",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q05:Req ru40 ch#d1 {ctx:\"base1\",registration:\"t1\",reservation:\"a1\",lease:\"l1\",generation:\"g1\"}"
+    },
+    {
+      "id": "cr05-wire-report",
+      "profile": "wire",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p05:Rep ru40 ch#d1 -> sco {reply:\"q05\",ctx:\"base1\",receipt:\"rc05\",outcome:\"clear\",comparison:\"m1\"}"
+    },
+    {
+      "id": "cr05-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x05:Nak #q05 E701"
+    },
+    {
+      "id": "cr05-wire-blocked1",
+      "profile": "wire",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p05b1:Rep ru40 ch#d1 -> sbl {reply:\"q05\",ctx:\"base1\",receipt:\"rc05b1\",outcome:\"review\",comparison:\"m2\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr05-wire-blocked2",
+      "profile": "wire",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p05b2:Rep ru40 ch#d1 -> sbl {reply:\"q05\",ctx:\"base1\",receipt:\"rc05b2\",outcome:\"drift\",comparison:\"m3\",hold:\"k4\"}"
+    },
+    {
+      "id": "cr05-human-request",
+      "profile": "human",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q05:Req CompareImplementation ChangeSet#d1 {ctx:\"base1\",registration:\"t1\",reservation:\"a1\",lease:\"l1\",generation:\"g1\"}"
+    },
+    {
+      "id": "cr05-human-report",
+      "profile": "human",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p05:Rep CompareImplementation ChangeSet#d1 -> Complete {reply:\"q05\",ctx:\"base1\",receipt:\"rc05\",outcome:\"clear\",comparison:\"m1\"}"
+    },
+    {
+      "id": "cr05-human-nak",
+      "profile": "human",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x05:Nak #q05 E701"
+    },
+    {
+      "id": "cr05-human-blocked1",
+      "profile": "human",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p05b1:Rep CompareImplementation ChangeSet#d1 -> Blocked {reply:\"q05\",ctx:\"base1\",receipt:\"rc05b1\",outcome:\"review\",comparison:\"m2\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr05-human-blocked2",
+      "profile": "human",
+      "provenance": "CR-05 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p05b2:Rep CompareImplementation ChangeSet#d1 -> Blocked {reply:\"q05\",ctx:\"base1\",receipt:\"rc05b2\",outcome:\"drift\",comparison:\"m3\",hold:\"k4\"}"
+    },
+    {
+      "id": "cr06-wire-request",
+      "profile": "wire",
+      "provenance": "CR-06 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q06:Req ru41 ru18#f1 {ctx:\"base1\",evidence:\"e1\",scope:\"s1\"}"
+    },
+    {
+      "id": "cr06-wire-report",
+      "profile": "wire",
+      "provenance": "CR-06 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p06:Rep ru41 ru18#f1 -> sco {reply:\"q06\",ctx:\"base1\",receipt:\"rc06\",outcome:\"reported\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr06-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-06 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x06:Nak #q06 E400"
+    },
+    {
+      "id": "cr06-human-request",
+      "profile": "human",
+      "provenance": "CR-06 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q06:Req ReportDuplicate DuplicateFinding#f1 {ctx:\"base1\",evidence:\"e1\",scope:\"s1\"}"
+    },
+    {
+      "id": "cr06-human-report",
+      "profile": "human",
+      "provenance": "CR-06 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p06:Rep ReportDuplicate DuplicateFinding#f1 -> Complete {reply:\"q06\",ctx:\"base1\",receipt:\"rc06\",outcome:\"reported\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr06-human-nak",
+      "profile": "human",
+      "provenance": "CR-06 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x06:Nak #q06 E400"
+    },
+    {
+      "id": "cr07-wire-request",
+      "profile": "wire",
+      "provenance": "CR-07 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<reviewer#q07:Req ru42 ru18#f1 {ctx:\"base1\",disposition:\"u1\",approval:\"p1\"}"
+    },
+    {
+      "id": "cr07-wire-report",
+      "profile": "wire",
+      "provenance": "CR-07 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @reviewer<<host#p07:Rep ru42 ru18#f1 -> sco {reply:\"q07\",ctx:\"base1\",receipt:\"rc07\",outcome:\"decided\",disposition:\"u1\"}"
+    },
+    {
+      "id": "cr07-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-07 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @reviewer<<host#x07:Nak #q07 E701"
+    },
+    {
+      "id": "cr07-human-request",
+      "profile": "human",
+      "provenance": "CR-07 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<reviewer#q07:Req ResolveDuplicate DuplicateFinding#f1 {ctx:\"base1\",disposition:\"u1\",approval:\"p1\"}"
+    },
+    {
+      "id": "cr07-human-report",
+      "profile": "human",
+      "provenance": "CR-07 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @reviewer<<host#p07:Rep ResolveDuplicate DuplicateFinding#f1 -> Complete {reply:\"q07\",ctx:\"base1\",receipt:\"rc07\",outcome:\"decided\",disposition:\"u1\"}"
+    },
+    {
+      "id": "cr07-human-nak",
+      "profile": "human",
+      "provenance": "CR-07 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @reviewer<<host#x07:Nak #q07 E701"
+    },
+    {
+      "id": "cr08-wire-request",
+      "profile": "wire",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q08:Req ru43 ch#d1 {ctx:\"base1\",comparison:\"m1\",reservation:\"a1\",lease:\"l1\",generation:\"g1\"}"
+    },
+    {
+      "id": "cr08-wire-report",
+      "profile": "wire",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p08:Rep ru43 ch#d1 -> sco {reply:\"q08\",ctx:\"base1\",receipt:\"rc08\",outcome:\"granted\",decision:\"v1\",grant:\"w1\"}"
+    },
+    {
+      "id": "cr08-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x08:Nak #q08 E702"
+    },
+    {
+      "id": "cr08-wire-blocked1",
+      "profile": "wire",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p08b1:Rep ru43 ch#d1 -> sbl {reply:\"q08\",ctx:\"base1\",receipt:\"rc08b1\",outcome:\"held\",decision:\"v2\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr08-human-request",
+      "profile": "human",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<dev#q08:Req AuthorizeWrite ChangeSet#d1 {ctx:\"base1\",comparison:\"m1\",reservation:\"a1\",lease:\"l1\",generation:\"g1\"}"
+    },
+    {
+      "id": "cr08-human-report",
+      "profile": "human",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p08:Rep AuthorizeWrite ChangeSet#d1 -> Complete {reply:\"q08\",ctx:\"base1\",receipt:\"rc08\",outcome:\"granted\",decision:\"v1\",grant:\"w1\"}"
+    },
+    {
+      "id": "cr08-human-nak",
+      "profile": "human",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#x08:Nak #q08 E702"
+    },
+    {
+      "id": "cr08-human-blocked1",
+      "profile": "human",
+      "provenance": "CR-08 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @dev<<host#p08b1:Rep AuthorizeWrite ChangeSet#d1 -> Blocked {reply:\"q08\",ctx:\"base1\",receipt:\"rc08b1\",outcome:\"held\",decision:\"v2\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr09-wire-request",
+      "profile": "wire",
+      "provenance": "CR-09 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<maintainer#q09:Req ru44 ru10#o1 {ctx:\"base1\",event:\"j1\",checkpoint:\"c0\",generation:\"g2\"}"
+    },
+    {
+      "id": "cr09-wire-report",
+      "profile": "wire",
+      "provenance": "CR-09 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#p09:Rep ru44 ru10#o1 -> sco {reply:\"q09\",ctx:\"base1\",receipt:\"rc09\",outcome:\"staged\",entrySet:\"y1\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr09-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-09 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#x09:Nak #q09 E503"
+    },
+    {
+      "id": "cr09-human-request",
+      "profile": "human",
+      "provenance": "CR-09 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<maintainer#q09:Req IndexImplementation SourceOccurrence#o1 {ctx:\"base1\",event:\"j1\",checkpoint:\"c0\",generation:\"g2\"}"
+    },
+    {
+      "id": "cr09-human-report",
+      "profile": "human",
+      "provenance": "CR-09 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#p09:Rep IndexImplementation SourceOccurrence#o1 -> Complete {reply:\"q09\",ctx:\"base1\",receipt:\"rc09\",outcome:\"staged\",entrySet:\"y1\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr09-human-nak",
+      "profile": "human",
+      "provenance": "CR-09 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#x09:Nak #q09 E503"
+    },
+    {
+      "id": "cr10-wire-request",
+      "profile": "wire",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<verifier#q10:Req ru45 ru12#g2 {ctx:\"base1\",inventory:\"n1\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr10-wire-report",
+      "profile": "wire",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @verifier<<host#p10:Rep ru45 ru12#g2 -> sco {reply:\"q10\",ctx:\"base1\",receipt:\"rc10\",outcome:\"verified\",reconciliation:\"r1\",readiness:\"r2\"}"
+    },
+    {
+      "id": "cr10-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @verifier<<host#x10:Nak #q10 E701"
+    },
+    {
+      "id": "cr10-wire-blocked1",
+      "profile": "wire",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @verifier<<host#p10b1:Rep ru45 ru12#g2 -> sbl {reply:\"q10\",ctx:\"base1\",receipt:\"rc10b1\",outcome:\"diverged\",reconciliation:\"r3\",hold:\"k5\"}"
+    },
+    {
+      "id": "cr10-human-request",
+      "profile": "human",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<verifier#q10:Req ReconcileIndex IndexGeneration#g2 {ctx:\"base1\",inventory:\"n1\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr10-human-report",
+      "profile": "human",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @verifier<<host#p10:Rep ReconcileIndex IndexGeneration#g2 -> Complete {reply:\"q10\",ctx:\"base1\",receipt:\"rc10\",outcome:\"verified\",reconciliation:\"r1\",readiness:\"r2\"}"
+    },
+    {
+      "id": "cr10-human-nak",
+      "profile": "human",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @verifier<<host#x10:Nak #q10 E701"
+    },
+    {
+      "id": "cr10-human-blocked1",
+      "profile": "human",
+      "provenance": "CR-10 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @verifier<<host#p10b1:Rep ReconcileIndex IndexGeneration#g2 -> Blocked {reply:\"q10\",ctx:\"base1\",receipt:\"rc10b1\",outcome:\"diverged\",reconciliation:\"r3\",hold:\"k5\"}"
+    },
+    {
+      "id": "cr11-wire-request",
+      "profile": "wire",
+      "provenance": "CR-11 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<maintainer#q11:Req ru46 ru13#y2 {ctx:\"base1\",event:\"j2\",generation:\"g2\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr11-wire-report",
+      "profile": "wire",
+      "provenance": "CR-11 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#p11:Rep ru46 ru13#y2 -> sco {reply:\"q11\",ctx:\"base1\",receipt:\"rc11\",outcome:\"withdrawn\",invalidation:\"z2\",checkpoint:\"c2\"}"
+    },
+    {
+      "id": "cr11-wire-nak",
+      "profile": "wire",
+      "provenance": "CR-11 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#x11:Nak #q11 E703"
+    },
+    {
+      "id": "cr11-human-request",
+      "profile": "human",
+      "provenance": "CR-11 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @host<<maintainer#q11:Req InvalidateIndexEntry IndexEntry#y2 {ctx:\"base1\",event:\"j2\",generation:\"g2\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr11-human-report",
+      "profile": "human",
+      "provenance": "CR-11 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#p11:Rep InvalidateIndexEntry IndexEntry#y2 -> Complete {reply:\"q11\",ctx:\"base1\",receipt:\"rc11\",outcome:\"withdrawn\",invalidation:\"z2\",checkpoint:\"c2\"}"
+    },
+    {
+      "id": "cr11-human-nak",
+      "profile": "human",
+      "provenance": "CR-11 syntax, docs/code-reuse-actions.md",
+      "text": "Lingua.v1 @maintainer<<host#x11:Nak #q11 E703"
+    },
     {
       "id": "p01",
       "profile": "wire",
@@ -167,6 +660,83 @@
     }
   ],
   "negative": [
+    {
+      "id": "cr01-category",
+      "profile": "wire",
+      "provenance": "CR-01 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p01:Rep ru01 ru01#i1 -> sco {reply:\"q01\",ctx:\"base1\",receipt:\"rc01\",outcome:\"recorded\",registration:\"t1\"}"
+    },
+    {
+      "id": "cr02-category",
+      "profile": "wire",
+      "provenance": "CR-02 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p02:Rep ru01 ru01#i1 -> sco {reply:\"q02\",ctx:\"base1\",receipt:\"rc02\",outcome:\"clear\",search:\"h1\"}"
+    },
+    {
+      "id": "cr03-category",
+      "profile": "wire",
+      "provenance": "CR-03 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p03:Rep ru01 ru01#i1 -> sco {reply:\"q03\",ctx:\"base1\",receipt:\"rc03\",outcome:\"reserved\",reservation:\"a1\",lease:\"l1\"}"
+    },
+    {
+      "id": "cr04-category",
+      "profile": "wire",
+      "provenance": "CR-04 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p04:Rep ru23 ru23#a1 -> sco {reply:\"q04\",ctx:\"base1\",receipt:\"rc04\",outcome:\"released\",release:\"z1\"}"
+    },
+    {
+      "id": "cr05-category",
+      "profile": "wire",
+      "provenance": "CR-05 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p05:Rep ch ch#d1 -> sco {reply:\"q05\",ctx:\"base1\",receipt:\"rc05\",outcome:\"clear\",comparison:\"m1\"}"
+    },
+    {
+      "id": "cr06-category",
+      "profile": "wire",
+      "provenance": "CR-06 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p06:Rep ru18 ru18#f1 -> sco {reply:\"q06\",ctx:\"base1\",receipt:\"rc06\",outcome:\"reported\",hold:\"k3\"}"
+    },
+    {
+      "id": "cr07-category",
+      "profile": "wire",
+      "provenance": "CR-07 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @reviewer<<host#p07:Rep ru18 ru18#f1 -> sco {reply:\"q07\",ctx:\"base1\",receipt:\"rc07\",outcome:\"decided\",disposition:\"u1\"}"
+    },
+    {
+      "id": "cr08-category",
+      "profile": "wire",
+      "provenance": "CR-08 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @dev<<host#p08:Rep ch ch#d1 -> sco {reply:\"q08\",ctx:\"base1\",receipt:\"rc08\",outcome:\"granted\",decision:\"v1\",grant:\"w1\"}"
+    },
+    {
+      "id": "cr09-category",
+      "profile": "wire",
+      "provenance": "CR-09 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @maintainer<<host#p09:Rep ru10 ru10#o1 -> sco {reply:\"q09\",ctx:\"base1\",receipt:\"rc09\",outcome:\"staged\",entrySet:\"y1\",checkpoint:\"c1\"}"
+    },
+    {
+      "id": "cr10-category",
+      "profile": "wire",
+      "provenance": "CR-10 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @verifier<<host#p10:Rep ru12 ru12#g2 -> sco {reply:\"q10\",ctx:\"base1\",receipt:\"rc10\",outcome:\"verified\",reconciliation:\"r1\",readiness:\"r2\"}"
+    },
+    {
+      "id": "cr11-category",
+      "profile": "wire",
+      "provenance": "CR-11 subject token in the action position of a report",
+      "expectCode": "E301",
+      "text": "Lingua.v1 @maintainer<<host#p11:Rep ru13 ru13#y2 -> sco {reply:\"q11\",ctx:\"base1\",receipt:\"rc11\",outcome:\"withdrawn\",invalidation:\"z2\",checkpoint:\"c2\"}"
+    },
     {
       "id": "n01",
       "profile": "wire",
