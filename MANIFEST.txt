@@ -67,6 +67,7 @@ ontology/software/concepts/integration.yaml
 ontology/software/concepts/meta.yaml
 ontology/software/concepts/operations.yaml
 ontology/software/concepts/relations.yaml
+ontology/software/concepts/reuse.yaml
 ontology/software/concepts/security.yaml
 ontology/software/concepts/states.yaml
 ontology/software/concepts/testing.yaml

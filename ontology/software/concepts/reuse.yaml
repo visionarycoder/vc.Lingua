@@ -1,0 +1,37 @@
+domain: reuse
+concepts:
+  - { id: reuse.implementation-intent, name: ImplementationIntent, description: "A description of the behavior proposed for a change before source exists." }
+  - { id: reuse.behavioral-contract, name: BehavioralContract, description: "The observable inputs, outputs, invariants, effects and failures required of an operation." }
+  - { id: reuse.behavioral-equivalence, name: BehavioralEquivalence, description: "Agreement of two behaviors over the inputs and observable effects of a specified contract." }
+  - { id: reuse.embedding, name: Embedding, description: "A vector representation of an input under a specified profile." }
+  - { id: reuse.intent-embedding, name: IntentEmbedding, description: "An embedding of a proposed or observed behavior description." }
+  - { id: reuse.source-embedding, name: SourceEmbedding, description: "An embedding of a source occurrence or a specified range of its normalized tokens." }
+  - { id: reuse.embedding-profile, name: EmbeddingProfile, description: "The versioned model, tokenizer, preprocessing, vector space and comparison settings for embeddings." }
+  - { id: reuse.source-normalization, name: SourceNormalization, description: "A transformation that preserves program behavior and maps the comparison text back to original source." }
+  - { id: reuse.structural-fingerprint, name: StructuralFingerprint, description: "A digest of a specified structural representation of source." }
+  - { id: reuse.source-occurrence, name: SourceOccurrence, description: "One declaration or fragment identified by repository, snapshot, path, symbol, build context and span." }
+  - { id: reuse.vector-index, name: VectorIndex, description: "A searchable collection of vectors with references to their inputs." }
+  - { id: reuse.index-generation, name: IndexGeneration, description: "An immutable version of an index for a defined source inventory and set of profiles." }
+  - { id: reuse.index-entry, name: IndexEntry, description: "A record that links an embedding to its input, profile, occurrence or pending intent, and token range." }
+  - { id: reuse.index-checkpoint, name: IndexCheckpoint, description: "A durable position from which index maintenance can resume." }
+  - { id: reuse.similarity-search, name: SimilaritySearch, description: "A comparison of a query with indexed representations under a specified profile." }
+  - { id: reuse.similarity-score, name: SimilarityScore, description: "A measured degree of similarity under a specified metric and scale." }
+  - { id: reuse.reuse-candidate, name: ReuseCandidate, description: "An existing capability selected for review against an implementation intent." }
+  - { id: reuse.duplicate-finding, name: DuplicateFinding, description: "A review record for a suspected or confirmed duplication of behavior or source." }
+  - { id: reuse.exact-duplicate, name: ExactDuplicate, description: "A distinct occurrence with identical source content under a declared comparison rule." }
+  - { id: reuse.structural-duplicate, name: StructuralDuplicate, description: "A distinct occurrence with the same normalized syntax structure under a declared rule." }
+  - { id: reuse.functional-duplicate, name: FunctionalDuplicate, description: "An independent implementation of equivalent behavior that can share one authoritative owner." }
+  - { id: reuse.partial-duplicate, name: PartialDuplicate, description: "An overlap that covers only part of the behavior under review." }
+  - { id: reuse.capability-reservation, name: CapabilityReservation, description: "A temporary exclusive assignment of proposed behavior to an identified work item and agent." }
+  - { id: reuse.reservation-lease, name: ReservationLease, description: "The validity interval and holder identity for a capability reservation." }
+  - { id: reuse.reservation-conflict, name: ReservationConflict, description: "An overlap between a requested scope and an active reservation that prevents concurrent assignment." }
+  - { id: reuse.reuse-decision, name: ReuseDecision, description: "A decision that identifies an existing implementation and its permitted access route." }
+  - { id: reuse.consolidation-decision, name: ConsolidationDecision, description: "A decision that selects an authoritative implementation and specifies how to migrate existing callers." }
+  - { id: reuse.false-positive, name: FalsePositive, description: "A reviewed match that does not constitute duplication within the recorded scope." }
+  - { id: reuse.duplicate-disposition, name: DuplicateDisposition, description: "The authorized classification, rationale and required resolution of a duplicate finding." }
+  - { id: reuse.write-authorization, name: WriteAuthorization, description: "A single-use grant bound to an actor, exact proposed change, baseline and policy revision." }
+  - { id: reuse.implementation-hold, name: ImplementationHold, description: "A restriction that suspends a specified behavior change until its recorded conditions are met." }
+  - { id: reuse.admission-decision, name: AdmissionDecision, description: "A recorded determination of whether a proposed change may proceed under the applicable controls." }
+  - { id: reuse.index-reconciliation, name: IndexReconciliation, description: "Comparison of index records with an authoritative source inventory at a known revision." }
+  - { id: reuse.index-invalidation, name: IndexInvalidation, description: "Withdrawal of an entry or generation from live use when its evidence is stale." }
+  - { id: reuse.index-readiness, name: IndexReadiness, description: "The verified coverage, consistency and freshness of an index for a specified scope." }

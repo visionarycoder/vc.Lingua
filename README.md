@@ -3,7 +3,7 @@ title: vc.Lingua
 description: The versioned language specification for deterministic communication between agents.
 document-type: overview
 repository: vc.Lingua
-updated: "2026-12-15"
+updated: "2026-12-29"
 ---
 
 # vc.Lingua
@@ -12,7 +12,7 @@ Lingua is a structured language for exchanging work requests, facts, state chang
 
 The grammar defines message structure, the ontologies define meaning, the lexicons map terms to tokens, and the error catalog defines stable error codes. A consuming runtime routes messages, resolves live artifact references, and enforces workflow rules. Governance systems make authorization and approval decisions.
 
-Repository version **0.10.0**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
+Repository version **0.11.0**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
 
 ## Agent entry point
 

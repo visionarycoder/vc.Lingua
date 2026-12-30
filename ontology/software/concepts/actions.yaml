@@ -37,3 +37,14 @@ concepts:
   - { id: action.monitor, name: Monitor }
   - { id: action.diagnose, name: Diagnose }
   - { id: action.restore, name: Restore }
+  - { id: action.register-intent, name: RegisterIntent, description: "Record a proposed behavior and its scope." }
+  - { id: action.search-intent, name: SearchIntent, description: "Find existing behavior and active reservations related to an intent." }
+  - { id: action.reserve-capability, name: ReserveCapability, description: "Request exclusive responsibility for a defined behavior." }
+  - { id: action.release-reservation, name: ReleaseReservation, description: "Relinquish a specific capability reservation." }
+  - { id: action.compare-implementation, name: CompareImplementation, description: "Compare proposed behavior and source with the requested intent and existing occurrences." }
+  - { id: action.report-duplicate, name: ReportDuplicate, description: "Submit evidence of a possible duplicate for review." }
+  - { id: action.resolve-duplicate, name: ResolveDuplicate, description: "Record an authorized disposition for a duplicate finding." }
+  - { id: action.authorize-write, name: AuthorizeWrite, description: "Request or communicate a decision to grant a specific write under runtime controls." }
+  - { id: action.index-implementation, name: IndexImplementation, description: "Record the representations and location of an implementation." }
+  - { id: action.reconcile-index, name: ReconcileIndex, description: "Verify the index against a source inventory and identify discrepancies." }
+  - { id: action.invalidate-index-entry, name: InvalidateIndexEntry, description: "Exclude a stale record from live search results." }
