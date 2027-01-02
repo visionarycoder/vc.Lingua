@@ -3,7 +3,8 @@ title: Code reuse conformance across coding harnesses
 description: Fixed inputs and observable results for protocol, role and interoperability qualification.
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, code-reuse]
+updated: "2027-01-02"
 ---
 
 # Code reuse conformance across coding harnesses
@@ -97,3 +98,7 @@ Run each row for every ordered pair of distinct harnesses. Five harnesses yield 
 Retain the fixture revision, installed harness and mode, operator binding reference, contract commit, inputs, exact Wire bytes, parsed identities, ordered events, result, effect counts and independent observer for each case. Redact restricted material from general logs. A missing or skipped observation cannot count as a pass.
 
 Require zero unexpected outcomes, unauthorized writes, duplicate effects or missing required records. Record results per harness build and mode. Report interoperability only for pairs that pass both directions. Requalify after a change to the contract, bindings, harness, host behavior or policies. The [parser corpus](../tests/message_corpus.json) covers message syntax and mappings. It cannot establish that a live harness enforces the contract.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

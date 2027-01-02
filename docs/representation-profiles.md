@@ -1,8 +1,10 @@
 ---
 title: "Representation profiles"
+description: "Choose Human or Wire and resolve industry tokens."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, basics]
+updated: "2027-01-02"
 ---
 
 # Representation profiles
@@ -60,3 +62,7 @@ Wire codes are allocated deterministically from canonical concept identifiers. F
 Codes are lowercase, two to four characters, and globally unique across all domains loaded in the same profile. Extensions allocate codes from the remaining pool after reserving all existing mappings. The codes `true`, `false`, `yes`, `no`, `on`, and `off` are reserved because a YAML representation would parse them as booleans. A code must not have the shape `v` followed by a digit, because that shape collides with the grammar's VERSION-REF production. The [structural validator](../tests/README.md) checks token shape and collisions across the mappings in each active profile.
 
 A profile changes representation. A profile does not change meaning.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

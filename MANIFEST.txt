@@ -15,6 +15,7 @@ docs/code-reuse-conformance.md
 docs/code-reuse-protocol.md
 docs/enterprise-software-ontology.md
 docs/extension-model.md
+docs/index.md
 docs/introduction.md
 docs/language-guide.md
 docs/locked-terms.md
@@ -23,6 +24,7 @@ docs/relations.md
 docs/representation-profiles.md
 docs/semantic-validation.md
 docs/tasks-and-workflows.md
+docs/toc.md
 docs/trading-and-day-trading.md
 docs/us-legal-ontology.md
 docs/versioning.md

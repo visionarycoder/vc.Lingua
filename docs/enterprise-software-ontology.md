@@ -1,8 +1,10 @@
 ---
 title: "Enterprise software ontology"
+description: "Trace engineering work across Software concepts."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, ontologies]
+updated: "2027-01-02"
 ---
 
 # Enterprise software ontology
@@ -59,3 +61,7 @@ Example (Human RELATION-DECLARATION):
     ReuseDecision#call References DuplicateDisposition#review
 
 The consuming runtime verifies the actor, work item, source revision, lease and authorization. Parsing an AuthorizeWrite message cannot grant access. An IndexCheckpoint records progress. Only a verified IndexReadiness assessment describes whether the index covers the requested scope.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

@@ -1,8 +1,10 @@
 ---
 title: "Artifact addressing"
+description: "Identify an artifact and resolve an ambiguous reference."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, workflows]
+updated: "2027-01-02"
 ---
 
 # Artifact addressing
@@ -38,3 +40,7 @@ Example (Human LOCAL-REFERENCE):
     CivilComplaint#complaint-one
 
 The error registry defines `E400` for a missing reference and `E401` for an ambiguous reference. Use a qualified address when a local reference has more than one match. [Err.v1](../errors/versions/v1.yaml)
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

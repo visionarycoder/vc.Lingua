@@ -3,7 +3,8 @@ title: vc.Lingua agent instructions
 description: Entry point for agents consuming or maintaining the Lingua specification.
 document-type: index
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, agents]
+updated: "2027-01-02"
 ---
 
 # Agent instructions
@@ -17,6 +18,8 @@ updated: "2026-12-29"
 - For code reuse, load the [protocol](docs/code-reuse-protocol.md), [action contracts](docs/code-reuse-actions.md) and [harness criteria](docs/code-reuse-conformance.md) at the adopted revision. Check the host binding before a request. Only the host can grant a write.
 
 ## Locate the right material
+
+Use the [documentation index](docs/index.md) for all guides and the [table of contents](docs/toc.md) for individual sections.
 
 | Need | Read |
 |---|---|

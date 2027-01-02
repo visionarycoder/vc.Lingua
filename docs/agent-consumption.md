@@ -3,7 +3,8 @@ title: Agent consumption
 description: Configure and use the Lingua entry point in supported agent harnesses.
 document-type: guide
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, agents]
+updated: "2027-01-02"
 ---
 
 # Agent consumption
@@ -41,3 +42,7 @@ For Codex, Hermes Agent, GitHub Copilot, Claude Code and OpenCode, follow the [c
 - [GitHub Copilot hook configuration and supported events](https://docs.github.com/en/copilot/reference/hooks-reference)
 - [VS Code Copilot hooks](https://code.visualstudio.com/docs/agent-customization/hooks)
 - [OpenCode instructions](https://opencode.ai/docs/instructions/)
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

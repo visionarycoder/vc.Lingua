@@ -1,8 +1,10 @@
 ---
 title: "Relations"
+description: "Describe containment and other directed relations."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, workflows]
+updated: "2027-01-02"
 ---
 
 # Relations
@@ -26,3 +28,7 @@ Example (Human RELATION-DECLARATION):
     CivilComplaint#complaint-one References Order#order-one
 
 The [relation catalog](../ontology/software/concepts/relations.yaml) defines available relation terms and their direction. The reference parser checks that the relation and both subject tokens exist. A consuming runtime resolves the two artifact instances and checks whether the relation applies to their types. [Semantic validation](semantic-validation.md)
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)
