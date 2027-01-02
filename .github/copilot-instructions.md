@@ -3,7 +3,8 @@ title: vc.Lingua GitHub Copilot instructions
 description: Direct Copilot to the canonical Lingua consumption instructions.
 document-type: index
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, agents]
+updated: "2027-01-02"
 ---
 
 # vc.Lingua instructions

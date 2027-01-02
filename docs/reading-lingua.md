@@ -1,8 +1,10 @@
 ---
 title: "Reading Lingua"
-document-type: reference
+description: "Read the sender, recipient, request and expected result in a message."
+document-type: guide
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, basics]
+updated: "2027-01-02"
 ---
 
 # Reading Lingua
@@ -39,3 +41,7 @@ Example (Wire message):
     Lingua.v1 @validator<<scribe#m43:Req va or#order-one -> sco
 
 See the [Human and Wire profiles](representation-profiles.md) for corresponding Human examples.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

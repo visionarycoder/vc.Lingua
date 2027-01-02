@@ -1,8 +1,10 @@
 ---
 title: "Semantic validation"
+description: "Distinguish parser checks from runtime checks and interpret error codes."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, maintenance]
+updated: "2027-01-02"
 ---
 
 # Semantic validation
@@ -24,7 +26,7 @@ The processing order is:
 
 The [message validator](../README.md#check-lingua-messages) covers steps 1 through 4 and checks that a declared Task or Attempt state belongs to its lifecycle. The grammar reference uses the same parser. It loads the baseline Software lexicon and the industry mappings from the [language manifest](../language/versions/v1.yaml) for the selected profile. Industry tokens resolve to ontology-qualified concept IDs. The structural validator checks the package, parses documented examples, and checks all registered industry mappings in both profiles. [Specification tests](../tests/README.md)
 
-A consuming runtime supplies live artifact and workflow context and performs authorization checks. Without live context, the message validator reports those artifact checks as unobserved. It resolves the referenced artifact instances and evaluates the applicable containment, relation, workflow, and governance rules. Reject an ambiguous artifact reference with `E401`. Resolve the ambiguity using a qualified address supplied by the sender.
+A consuming runtime supplies live artifact and workflow context and performs authorization checks. Without live context, the message validator reports those artifact checks as unobserved. The consuming runtime resolves the referenced artifact instances and evaluates the applicable containment, relation, workflow and governance rules. Reject an ambiguous artifact reference with `E401`. Resolve the ambiguity using a qualified address supplied by the sender.
 
 ## Error codes
 
@@ -35,6 +37,10 @@ A consuming runtime supplies live artifact and workflow context and performs aut
 Lexical analysis is deterministic. Two conformant implementations must agree on acceptance for any input.
 
 1. Tokenize with maximum munch: at each position, select the longest token that matches.
-2. `Lingua.v<NUMBER>` is one VERSION literal. The tokenizer splits it into the literal `Lingua.v` and the following NUMBER.
+2. The `VERSION` production consists of the literal `Lingua.v` followed immediately by a number. The tokenizer emits separate tokens for the literal and the number.
 3. Identifiers follow `ID-START` and `ID-CHAR`. Tokens contain no implicit whitespace.
 4. The grammar's literal characters are tokens: `@`, `#`, `/`, `:`, `,`, `[`, `]`, `{`, `}`, `=`, `!`, and the two-character forms `<<`, `->`, `:=`, `=>`.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

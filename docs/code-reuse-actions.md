@@ -3,7 +3,8 @@ title: Code reuse action contracts
 description: Request, response and failure criteria for all eleven Software code reuse actions.
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, code-reuse]
+updated: "2027-01-02"
 ---
 
 # Code reuse action contracts
@@ -307,3 +308,7 @@ Example (Human message):
     Lingua.v1 @host<<maintainer#q11:Req InvalidateIndexEntry IndexEntry#y2 {ctx:"base1",event:"j2",generation:"g2",checkpoint:"c1"}
     Lingua.v1 @maintainer<<host#p11:Rep InvalidateIndexEntry IndexEntry#y2 -> Complete {reply:"q11",ctx:"base1",receipt:"rc11",outcome:"withdrawn",invalidation:"z2",checkpoint:"c2"}
     Lingua.v1 @maintainer<<host#x11:Nak #q11 E703
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

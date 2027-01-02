@@ -1,8 +1,10 @@
 ---
 title: U.S. Legal Ontology
+description: "Describe legal authority, jurisdiction and proceedings."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, ontologies]
+updated: "2027-01-02"
 ---
 
 # U.S. Legal Ontology
@@ -25,3 +27,7 @@ The [semantic rules](../ontology/legal/us/rules/v1.yaml) govern how to record fa
 - [Federal rules of practice and procedure](https://www.uscourts.gov/forms-rules/current-rules-practice-procedure)
 - [United States Code](https://www.govinfo.gov/app/collection/USCODE)
 - [Code of Federal Regulations](https://www.govinfo.gov/help/cfr)
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

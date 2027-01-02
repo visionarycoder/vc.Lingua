@@ -1,8 +1,10 @@
 ---
 title: "Lingua Simplified Technical English writing standard"
+description: "Apply the writing rules to human-readable content."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, maintenance]
+updated: "2027-01-02"
 ---
 
 # Lingua Simplified Technical English writing standard
@@ -50,3 +52,7 @@ Preferred:
 Avoid:
 
 > After locating it, the resolver checks everything and then returns it when it is valid.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

@@ -1,8 +1,10 @@
 ---
 title: "Locked-term dictionary"
+description: "Check the agreed meaning of an ambiguous term."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, maintenance]
+updated: "2027-01-02"
 ---
 
 # Locked-term dictionary
@@ -55,3 +57,7 @@ state name or as a decision until the open item is resolved.
 | Term | Why it is open |
 |------|----------------|
 | surface | The term appears in framework and suite documents without an ecosystem-wide definition. Do not use it until governance defines it. |
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

@@ -1,8 +1,10 @@
 ---
 title: "Versioning"
+description: "Check draft and frozen status for language components."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, maintenance]
+updated: "2027-01-02"
 ---
 
 # Versioning
@@ -50,3 +52,7 @@ Until a freeze decision exists, every component remains `draft`, including lexic
 While `draft`, changes are additive: new concepts, new tokens, new grammar alternatives, and corrections to examples or documentation. Within the draft window, additive changes do not bump the component version. Once a token or identifier has appeared in a governed message, changing its meaning requires a new version, even while the component is draft.
 
 The current [Lingua.v1 manifest](../language/versions/v1.yaml) records the permitted changes. The draft reference tooling accepts the documented examples under the registered baseline and industry lexicons.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

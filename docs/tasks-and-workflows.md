@@ -1,8 +1,10 @@
 ---
 title: "Tasks and workflows"
+description: "Check Task and Attempt states, transitions and dependencies."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, workflows]
+updated: "2027-01-02"
 ---
 
 # Tasks and workflows
@@ -59,3 +61,7 @@ Example (Wire message):
 Alternative review disposition (Wire message):
 
     Lingua.v1 @dev<<reviewer#m14:Decl wo#auth/wta#validate-auth -> rej
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

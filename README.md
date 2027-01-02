@@ -3,7 +3,8 @@ title: vc.Lingua
 description: The versioned language specification for deterministic communication between agents.
 document-type: overview
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, basics]
+updated: "2027-01-02"
 ---
 
 # vc.Lingua
@@ -12,7 +13,10 @@ Lingua is a structured language for exchanging work requests, facts, state chang
 
 The grammar defines message structure, the ontologies define meaning, the lexicons map terms to tokens, and the error catalog defines stable error codes. A consuming runtime routes messages, resolves live artifact references, and enforces workflow rules. Governance systems make authorization and approval decisions.
 
-Repository version **0.12.0**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
+Repository version **0.12.1**. The language bundle remains **Lingua.v1**, with draft components. The repository version and component versions evolve independently. [Version history](VERSION.md) · [Component versioning](docs/versioning.md)
+
+> [!tip] Documentation
+> Choose a task in the [index](docs/index.md) or jump to a section in the [table of contents](docs/toc.md).
 
 ## Agent entry point
 
@@ -35,8 +39,8 @@ Use the [shared protocol](docs/code-reuse-protocol.md) and [eleven action contra
 | [lexicons/](lexicons/) | The baseline Human and Wire mappings for Software. Each industry package keeps its own mapping files under its local lexicons directory. |
 | [errors/versions/](errors/versions/) | Err.v1 defines stable syntax, version, ontology, addressing, and workflow error codes. |
 | [docs/](docs/) | Usage guides, domain examples, and rules for documentation, validation, and extensions. |
-| [tools/](tools/) | The read-only startup entry point for agent harnesses. |
-| [tests/](tests/) | The structural validator and a test-only reference parser. The repository file inventory is in [MANIFEST.txt](MANIFEST.txt). |
+| [tools/](tools/) | The startup entry point, specification exporter, grammar parser and message validator. |
+| [tests/](tests/) | The structural validator, export and message tests, and reference parser driver. The repository file inventory is in [MANIFEST.txt](MANIFEST.txt). |
 
 ## Human and Wire
 

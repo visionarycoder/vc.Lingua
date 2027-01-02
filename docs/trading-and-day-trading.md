@@ -1,8 +1,10 @@
 ---
 title: Trading and Day Trading
+description: "Use Trading and its Day Trading extension together."
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, ontologies]
+updated: "2027-01-02"
 ---
 
 # Trading and Day Trading
@@ -27,3 +29,7 @@ A technical design can trace a service and its test case to the Trading rule <co
 ## Scope
 
 These packages define terms and invariants for describing trading. Trading venue procedures, asset-class conventions, jurisdiction-specific classifications, and particular risk limits need separately defined rules. The [Human and Wire profiles](representation-profiles.md#industry-vocabularies) include mappings for both packages.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

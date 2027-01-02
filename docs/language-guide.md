@@ -1,8 +1,10 @@
 ---
 title: "Lingua language guide"
-document-type: reference
+description: "Compare the same request in Wire and Human."
+document-type: guide
 repository: vc.Lingua
-updated: "2026-12-15"
+tags: [lingua, basics]
+updated: "2027-01-02"
 ---
 
 # Lingua language guide
@@ -29,3 +31,7 @@ Example (Human message):
     Lingua.v1 @validator<<scribe#m42:Req Validate Specification#auth [Framework=".NET",Language="C#"] -> Complete
 
 Use the [language manifest](../language/versions/v1.yaml) to find the baseline lexicons and the registered industry mappings. A message can combine Software action and state terms with an industry reference. [Representation profiles](representation-profiles.md#industry-vocabularies)
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)

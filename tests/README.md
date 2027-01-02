@@ -1,8 +1,10 @@
 ---
 title: "Specification tests"
-document-type: reference
+description: "Run the structural validator, export tests and message checks."
+document-type: guide
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, maintenance]
+updated: "2027-01-02"
 ---
 
 # Specification tests
@@ -23,6 +25,10 @@ The validator checks the following parts of the package.
 | Grammar and examples | Terminal definitions, declared examples in the root README and docs, and positive and negative grammar fixtures. |
 | Industry message support | Every registered industry term parses in a complete message and resolves to the expected qualified concept in both profiles. |
 
+## Specification exports
+
+Run `python tests/test_export_spec.py` from the repository root with PyYAML installed. The [exporter](../README.md#export-selected-specification-assets) reads the selected Git revision. Commit any changed specification assets before checking their exported bytes.
+
 ## Code reuse exchanges
 
 Run the existing message conformance suite with PyYAML installed.
@@ -42,3 +48,7 @@ uv run --with pyyaml python tests/gram_reference.py --profile wire messages.txt
 ```
 
 The parser emits one JavaScript Object Notation (JSON) result per nonblank line, with a success flag and any errors. Its scope includes syntax, token lookup, concept resolution, and defined error codes. The reference parser is a test tool. A runtime implementation needs its own tests for artifact lookup, containment, relation applicability, task transitions, version negotiation, and authorization. [Semantic validation](../docs/semantic-validation.md)
+
+---
+
+[Documentation index](../docs/index.md) · [Table of contents](../docs/toc.md)

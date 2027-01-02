@@ -3,7 +3,8 @@ title: Code reuse communication protocol
 description: Shared message rules for discovering existing behavior and controlling proposed source changes.
 document-type: reference
 repository: vc.Lingua
-updated: "2026-12-29"
+tags: [lingua, code-reuse]
+updated: "2027-01-02"
 ---
 
 # Code reuse communication protocol
@@ -105,3 +106,7 @@ Check the trusted session binding before decoding messages. Apply [semantic vali
 | Scope outside the grant | `E703` |
 
 An authenticated session with incomplete capabilities must remain read-only for the affected work. A receiver must never silently translate a missing action to a generic request.
+
+---
+
+[Documentation index](index.md) · [Table of contents](toc.md)
